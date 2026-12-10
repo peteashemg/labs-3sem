@@ -1,2 +1,0 @@
-/usr/bin/ar qc libdatastructs.a CMakeFiles/datastructs.dir/src/array.cpp.o CMakeFiles/datastructs.dir/src/linked_list.cpp.o CMakeFiles/datastructs.dir/src/stack.cpp.o CMakeFiles/datastructs.dir/src/queue.cpp.o CMakeFiles/datastructs.dir/src/hash_table.cpp.o CMakeFiles/datastructs.dir/src/binary_tree.cpp.o
-/usr/bin/ranlib libdatastructs.a

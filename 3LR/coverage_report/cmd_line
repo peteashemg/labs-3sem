@@ -1,1 +1,0 @@
-genhtml coverage_filtered.info --output-directory coverage_report --branch-coverage --legend --ignore-errors inconsistent,unsupported,range,format,mismatch,gcov,source,empty,version,negative,unused

@@ -1,1 +1,0 @@
-/usr/bin/c++ -g -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/benchmarks.dir/benchmarks/bench.cpp.o -o benchmarks  libdatastructs.a

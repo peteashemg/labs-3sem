@@ -1,1 +1,0 @@
-/usr/bin/c++ -g -Wl,-search_paths_first -Wl,-headerpad_max_install_names --coverage CMakeFiles/lab3_app.dir/src/main.cpp.o -o lab3_app  libdatastructs.a
