@@ -1,0 +1,104 @@
+[
+{
+  "directory": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build",
+  "command": "/usr/bin/c++  -I\"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/include\" -g -std=c++17 -o CMakeFiles/datastructs.dir/src/array.cpp.o -c \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/src/array.cpp\"",
+  "file": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/src/array.cpp",
+  "output": "CMakeFiles/datastructs.dir/src/array.cpp.o"
+},
+{
+  "directory": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build",
+  "command": "/usr/bin/c++  -I\"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/include\" -g -std=c++17 -o CMakeFiles/datastructs.dir/src/linked_list.cpp.o -c \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/src/linked_list.cpp\"",
+  "file": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/src/linked_list.cpp",
+  "output": "CMakeFiles/datastructs.dir/src/linked_list.cpp.o"
+},
+{
+  "directory": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build",
+  "command": "/usr/bin/c++  -I\"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/include\" -g -std=c++17 -o CMakeFiles/datastructs.dir/src/stack.cpp.o -c \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/src/stack.cpp\"",
+  "file": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/src/stack.cpp",
+  "output": "CMakeFiles/datastructs.dir/src/stack.cpp.o"
+},
+{
+  "directory": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build",
+  "command": "/usr/bin/c++  -I\"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/include\" -g -std=c++17 -o CMakeFiles/datastructs.dir/src/queue.cpp.o -c \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/src/queue.cpp\"",
+  "file": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/src/queue.cpp",
+  "output": "CMakeFiles/datastructs.dir/src/queue.cpp.o"
+},
+{
+  "directory": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build",
+  "command": "/usr/bin/c++  -I\"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/include\" -g -std=c++17 -o CMakeFiles/datastructs.dir/src/hash_table.cpp.o -c \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/src/hash_table.cpp\"",
+  "file": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/src/hash_table.cpp",
+  "output": "CMakeFiles/datastructs.dir/src/hash_table.cpp.o"
+},
+{
+  "directory": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build",
+  "command": "/usr/bin/c++  -I\"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/include\" -g -std=c++17 -o CMakeFiles/datastructs.dir/src/binary_tree.cpp.o -c \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/src/binary_tree.cpp\"",
+  "file": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/src/binary_tree.cpp",
+  "output": "CMakeFiles/datastructs.dir/src/binary_tree.cpp.o"
+},
+{
+  "directory": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build",
+  "command": "/usr/bin/c++  -I\"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/include\" -g -std=c++17 -o CMakeFiles/lab3_app.dir/src/main.cpp.o -c \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/src/main.cpp\"",
+  "file": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/src/main.cpp",
+  "output": "CMakeFiles/lab3_app.dir/src/main.cpp.o"
+},
+{
+  "directory": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build",
+  "command": "/usr/bin/c++  -I\"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/include\" -g -std=c++17 -O2 -o CMakeFiles/benchmarks.dir/benchmarks/bench.cpp.o -c \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/benchmarks/bench.cpp\"",
+  "file": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/benchmarks/bench.cpp",
+  "output": "CMakeFiles/benchmarks.dir/benchmarks/bench.cpp.o"
+},
+{
+  "directory": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/tests",
+  "command": "/usr/bin/c++  -I\"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/include\" -isystem \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/_deps/googletest-src/googletest/include\" -isystem \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/_deps/googletest-src/googletest\" -g -std=c++17 -o CMakeFiles/lab3_tests.dir/test_array.cpp.o -c \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/tests/test_array.cpp\"",
+  "file": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/tests/test_array.cpp",
+  "output": "tests/CMakeFiles/lab3_tests.dir/test_array.cpp.o"
+},
+{
+  "directory": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/tests",
+  "command": "/usr/bin/c++  -I\"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/include\" -isystem \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/_deps/googletest-src/googletest/include\" -isystem \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/_deps/googletest-src/googletest\" -g -std=c++17 -o CMakeFiles/lab3_tests.dir/test_linked_list.cpp.o -c \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/tests/test_linked_list.cpp\"",
+  "file": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/tests/test_linked_list.cpp",
+  "output": "tests/CMakeFiles/lab3_tests.dir/test_linked_list.cpp.o"
+},
+{
+  "directory": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/tests",
+  "command": "/usr/bin/c++  -I\"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/include\" -isystem \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/_deps/googletest-src/googletest/include\" -isystem \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/_deps/googletest-src/googletest\" -g -std=c++17 -o CMakeFiles/lab3_tests.dir/test_stack.cpp.o -c \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/tests/test_stack.cpp\"",
+  "file": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/tests/test_stack.cpp",
+  "output": "tests/CMakeFiles/lab3_tests.dir/test_stack.cpp.o"
+},
+{
+  "directory": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/tests",
+  "command": "/usr/bin/c++  -I\"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/include\" -isystem \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/_deps/googletest-src/googletest/include\" -isystem \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/_deps/googletest-src/googletest\" -g -std=c++17 -o CMakeFiles/lab3_tests.dir/test_queue.cpp.o -c \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/tests/test_queue.cpp\"",
+  "file": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/tests/test_queue.cpp",
+  "output": "tests/CMakeFiles/lab3_tests.dir/test_queue.cpp.o"
+},
+{
+  "directory": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/tests",
+  "command": "/usr/bin/c++  -I\"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/include\" -isystem \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/_deps/googletest-src/googletest/include\" -isystem \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/_deps/googletest-src/googletest\" -g -std=c++17 -o CMakeFiles/lab3_tests.dir/test_hash_table.cpp.o -c \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/tests/test_hash_table.cpp\"",
+  "file": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/tests/test_hash_table.cpp",
+  "output": "tests/CMakeFiles/lab3_tests.dir/test_hash_table.cpp.o"
+},
+{
+  "directory": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/tests",
+  "command": "/usr/bin/c++  -I\"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/include\" -isystem \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/_deps/googletest-src/googletest/include\" -isystem \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/_deps/googletest-src/googletest\" -g -std=c++17 -o CMakeFiles/lab3_tests.dir/test_binary_tree.cpp.o -c \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/tests/test_binary_tree.cpp\"",
+  "file": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/tests/test_binary_tree.cpp",
+  "output": "tests/CMakeFiles/lab3_tests.dir/test_binary_tree.cpp.o"
+},
+{
+  "directory": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/tests",
+  "command": "/usr/bin/c++  -I\"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/include\" -isystem \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/_deps/googletest-src/googletest/include\" -isystem \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/_deps/googletest-src/googletest\" -g -std=c++17 -o CMakeFiles/lab3_tests.dir/test_serialization.cpp.o -c \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/tests/test_serialization.cpp\"",
+  "file": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/tests/test_serialization.cpp",
+  "output": "tests/CMakeFiles/lab3_tests.dir/test_serialization.cpp.o"
+},
+{
+  "directory": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/_deps/googletest-build/googletest",
+  "command": "/usr/bin/c++  -I\"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/_deps/googletest-src/googletest/include\" -I\"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/_deps/googletest-src/googletest\" -g -std=c++17  -DGTEST_HAS_PTHREAD=1   -o CMakeFiles/gtest.dir/src/gtest-all.cc.o -c \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/_deps/googletest-src/googletest/src/gtest-all.cc\"",
+  "file": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/_deps/googletest-src/googletest/src/gtest-all.cc",
+  "output": "_deps/googletest-build/googletest/CMakeFiles/gtest.dir/src/gtest-all.cc.o"
+},
+{
+  "directory": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/_deps/googletest-build/googletest",
+  "command": "/usr/bin/c++  -isystem \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/_deps/googletest-src/googletest/include\" -isystem \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/_deps/googletest-src/googletest\" -g -std=c++17  -DGTEST_HAS_PTHREAD=1   -o CMakeFiles/gtest_main.dir/src/gtest_main.cc.o -c \"/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/_deps/googletest-src/googletest/src/gtest_main.cc\"",
+  "file": "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/_deps/googletest-src/googletest/src/gtest_main.cc",
+  "output": "_deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o"
+}
+]

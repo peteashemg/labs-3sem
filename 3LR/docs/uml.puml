@@ -1,0 +1,250 @@
+@startuml lab3_uml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 60
+skinparam ranksep 60
+
+title Лабораторная работа №3 — Структуры данных (namespace lab3)
+
+package "lab3" {
+
+    class Array {
+        - data_ : int*
+        - size_ : size_t
+        - capacity_ : size_t
+        - reserve(new_capacity : size_t) : void
+        + Array()
+        + Array(size : size_t)
+        + Array(size : size_t, initial_value : int)
+        + Array(lst : initializer_list<int>)
+        + Array(other : const Array&)
+        + Array(other : Array&&)
+        + operator=(other : const Array&) : Array&
+        + operator=(other : Array&&) : Array&
+        + ~Array()
+        + push_back(value : int) : void
+        + pop_back() : void
+        + insert(index : size_t, value : int) : void
+        + erase(index : size_t) : void
+        + clear() : void
+        + operator[](index : size_t) : int&
+        + at(index : size_t) : int&
+        + size() : size_t
+        + capacity() : size_t
+        + empty() : bool
+        + write_text(os : ostream&) : void
+        + read_text(is : istream&) : void
+        + write_binary(os : ostream&) : void
+        + read_binary(is : istream&) : void
+    }
+
+    class LinkedList {
+        - head_ : Node*
+        - tail_ : Node*
+        - size_ : size_t
+        + LinkedList()
+        + LinkedList(lst : initializer_list<int>)
+        + LinkedList(other : const LinkedList&)
+        + LinkedList(other : LinkedList&&)
+        + operator=(other : const LinkedList&) : LinkedList&
+        + operator=(other : LinkedList&&) : LinkedList&
+        + ~LinkedList()
+        + push_back(value : int) : void
+        + push_front(value : int) : void
+        + pop_back() : void
+        + pop_front() : void
+        + insert(index : size_t, value : int) : void
+        + erase(index : size_t) : void
+        + clear() : void
+        + at(index : size_t) : int&
+        + front() : int
+        + back() : int
+        + size() : size_t
+        + empty() : bool
+        + write_text(os : ostream&) : void
+        + read_text(is : istream&) : void
+        + write_binary(os : ostream&) : void
+        + read_binary(is : istream&) : void
+    }
+
+    class "LinkedList::Node" as LLNode {
+        + value : int
+        + next : Node*
+        + Node(v : int, n : Node*)
+    }
+
+    class Stack {
+        - top_ : Node*
+        - size_ : size_t
+        + Stack()
+        + Stack(lst : initializer_list<int>)
+        + Stack(other : const Stack&)
+        + Stack(other : Stack&&)
+        + operator=(other : const Stack&) : Stack&
+        + operator=(other : Stack&&) : Stack&
+        + ~Stack()
+        + push(value : int) : void
+        + pop() : void
+        + top() : int
+        + clear() : void
+        + size() : size_t
+        + empty() : bool
+        + write_text(os : ostream&) : void
+        + read_text(is : istream&) : void
+        + write_binary(os : ostream&) : void
+        + read_binary(is : istream&) : void
+    }
+
+    class "Stack::Node" as StackNode {
+        + value : int
+        + next : Node*
+        + Node(v : int, n : Node*)
+    }
+
+    class Queue {
+        - head_ : Node*
+        - tail_ : Node*
+        - size_ : size_t
+        + Queue()
+        + Queue(lst : initializer_list<int>)
+        + Queue(other : const Queue&)
+        + Queue(other : Queue&&)
+        + operator=(other : const Queue&) : Queue&
+        + operator=(other : Queue&&) : Queue&
+        + ~Queue()
+        + push(value : int) : void
+        + pop() : void
+        + front() : int
+        + back() : int
+        + clear() : void
+        + size() : size_t
+        + empty() : bool
+        + write_text(os : ostream&) : void
+        + read_text(is : istream&) : void
+        + write_binary(os : ostream&) : void
+        + read_binary(is : istream&) : void
+    }
+
+    class "Queue::Node" as QueueNode {
+        + value : int
+        + next : Node*
+        + Node(v : int, n : Node*)
+    }
+
+    class HashTable {
+        - buckets_ : ChainNode**
+        - slots_ : Entry*
+        - capacity_ : size_t
+        - count_ : size_t
+        - mode_ : CollisionMode
+        - hash(key : int) : uint64_t
+        - rehash() : void
+        + HashTable(capacity : size_t, mode : CollisionMode)
+        + HashTable(lst : initializer_list<pair<int,int>>, capacity : size_t, mode : CollisionMode)
+        + HashTable(other : const HashTable&)
+        + HashTable(other : HashTable&&)
+        + operator=(other : const HashTable&) : HashTable&
+        + operator=(other : HashTable&&) : HashTable&
+        + ~HashTable()
+        + insert(key : int, value : int) : void
+        + find(key : int, out_value : int&) : bool
+        + erase(key : int) : bool
+        + clear() : void
+        + size() : size_t
+        + capacity() : size_t
+        + empty() : bool
+        + write_text(os : ostream&) : void
+        + read_text(is : istream&) : void
+        + write_binary(os : ostream&) : void
+        + read_binary(is : istream&) : void
+    }
+
+    enum "HashTable::CollisionMode" as CollisionMode {
+        Chaining
+        LinearProbing
+    }
+
+    class "HashTable::Entry" as HTEntry {
+        + key : int
+        + value : int
+        + occupied : bool
+        + Entry()
+        + Entry(k : int, v : int)
+    }
+
+    class "HashTable::ChainNode" as HTChainNode {
+        + key : int
+        + value : int
+        + next : ChainNode*
+        + ChainNode(k : int, v : int, n : ChainNode*)
+    }
+
+    class BinaryTree {
+        - root_ : Node*
+        - size_ : size_t
+        - {static} copy_tree(src : const Node*) : Node*
+        - {static} destroy_tree(node : Node*) : void
+        - {static} height_of(node : const Node*) : int
+        - {static} inorder_of(node : const Node*, out : vector<int>&) : void
+        - {static} preorder_of(node : const Node*, out : vector<int>&) : void
+        - {static} postorder_of(node : const Node*, out : vector<int>&) : void
+        + BinaryTree()
+        + BinaryTree(lst : initializer_list<int>)
+        + BinaryTree(other : const BinaryTree&)
+        + BinaryTree(other : BinaryTree&&)
+        + operator=(other : const BinaryTree&) : BinaryTree&
+        + operator=(other : BinaryTree&&) : BinaryTree&
+        + ~BinaryTree()
+        + insert(value : int) : void
+        + contains(value : int) : bool
+        + erase(value : int) : bool
+        + clear() : void
+        + size() : size_t
+        + empty() : bool
+        + height() : int
+        + inorder() : vector<int>
+        + preorder() : vector<int>
+        + postorder() : vector<int>
+        + write_text(os : ostream&) : void
+        + read_text(is : istream&) : void
+        + write_binary(os : ostream&) : void
+        + read_binary(is : istream&) : void
+    }
+
+    class "BinaryTree::Node" as BTNode {
+        + value : int
+        + left : Node*
+        + right : Node*
+        + Node(v : int)
+    }
+}
+
+' --- Композиция: контейнеры владеют своими узлами ---
+LinkedList *-- "0..*" LLNode : head_/tail_
+Stack *-- "0..*" StackNode : top_
+Queue *-- "0..*" QueueNode : head_/tail_
+BinaryTree *-- "0..*" BTNode : root_
+HashTable *-- "0..*" HTChainNode : buckets_
+HashTable *-- "0..*" HTEntry : slots_
+HashTable --> CollisionMode : mode_
+
+' --- Самоссылки узлов ---
+LLNode --> LLNode : next
+StackNode --> StackNode : next
+QueueNode --> QueueNode : next
+HTChainNode --> HTChainNode : next
+BTNode --> BTNode : left
+BTNode --> BTNode : right
+
+' --- Зависимости от стандартной библиотеки (сериализация) ---
+note right of Array
+  friend operator<< / operator>>
+  делегируют в write_text / read_text
+end note
+
+note right of HashTable
+  Два режима разрешения коллизий:
+  Chaining (цепочки) и LinearProbing
+end note
+
+@enduml

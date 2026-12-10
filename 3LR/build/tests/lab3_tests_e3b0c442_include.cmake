@@ -1,0 +1,5 @@
+if(EXISTS "/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/tests/lab3_tests_e3b0c442_tests.cmake")
+  include("/Users/apple/Documents/Программирование/Лабы и праки/2LR/3LR/build/tests/lab3_tests_e3b0c442_tests.cmake")
+else()
+  add_test(lab3_tests_NOT_BUILT lab3_tests_NOT_BUILT)
+endif()

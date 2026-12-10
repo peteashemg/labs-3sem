@@ -1,0 +1,157 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - coverage_filtered.info - include/hash_table.hpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory include">include</a> - hash_table.hpp<span style="font-size: 80%;"> (source / <a href="hash_table.hpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">coverage_filtered.info</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">7</td>
+            <td class="headerCovTableEntry">7</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-01 22:45:32</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">9</td>
+            <td class="headerCovTableEntry">9</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Legend:</td>
+            <td class="headerValueLeg">            Lines:&nbsp&nbsp&nbsp&nbsp
+            <span class="coverLegendCov">hit</span>
+            <span class="coverLegendNoCov">not hit</span>
+</td>
+            <td></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">            Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>              : #pragma once</span>
+<span id="L2"><span class="lineNum">       2</span>              : </span>
+<span id="L3"><span class="lineNum">       3</span>              : #include &lt;cstddef&gt;</span>
+<span id="L4"><span class="lineNum">       4</span>              : #include &lt;cstdint&gt;</span>
+<span id="L5"><span class="lineNum">       5</span>              : #include &lt;initializer_list&gt;</span>
+<span id="L6"><span class="lineNum">       6</span>              : #include &lt;ostream&gt;</span>
+<span id="L7"><span class="lineNum">       7</span>              : #include &lt;istream&gt;</span>
+<span id="L8"><span class="lineNum">       8</span>              : #include &lt;utility&gt;</span>
+<span id="L9"><span class="lineNum">       9</span>              : </span>
+<span id="L10"><span class="lineNum">      10</span>              : namespace lab3 {</span>
+<span id="L11"><span class="lineNum">      11</span>              : </span>
+<span id="L12"><span class="lineNum">      12</span>              : class HashTable {</span>
+<span id="L13"><span class="lineNum">      13</span>              : public:</span>
+<span id="L14"><span class="lineNum">      14</span>              :     enum class CollisionMode { Chaining, LinearProbing };</span>
+<span id="L15"><span class="lineNum">      15</span>              : </span>
+<span id="L16"><span class="lineNum">      16</span>              :     explicit HashTable(std::size_t capacity = 16,</span>
+<span id="L17"><span class="lineNum">      17</span>              :                        CollisionMode mode = CollisionMode::Chaining);</span>
+<span id="L18"><span class="lineNum">      18</span>              :     HashTable(std::initializer_list&lt;std::pair&lt;int, int&gt;&gt; lst,</span>
+<span id="L19"><span class="lineNum">      19</span>              :               std::size_t capacity = 16,</span>
+<span id="L20"><span class="lineNum">      20</span>              :               CollisionMode mode = CollisionMode::Chaining);</span>
+<span id="L21"><span class="lineNum">      21</span>              :     HashTable(const HashTable&amp; other);</span>
+<span id="L22"><span class="lineNum">      22</span>              :     HashTable(HashTable&amp;&amp; other) noexcept;</span>
+<span id="L23"><span class="lineNum">      23</span>              :     HashTable&amp; operator=(const HashTable&amp; other);</span>
+<span id="L24"><span class="lineNum">      24</span>              :     HashTable&amp; operator=(HashTable&amp;&amp; other) noexcept;</span>
+<span id="L25"><span class="lineNum">      25</span>              :     ~HashTable();</span>
+<span id="L26"><span class="lineNum">      26</span>              : </span>
+<span id="L27"><span class="lineNum">      27</span>              :     void insert(int key, int value);</span>
+<span id="L28"><span class="lineNum">      28</span>              :     bool find(int key, int&amp; out_value) const;</span>
+<span id="L29"><span class="lineNum">      29</span>              :     bool erase(int key);</span>
+<span id="L30"><span class="lineNum">      30</span>              :     void clear();</span>
+<span id="L31"><span class="lineNum">      31</span>              : </span>
+<span id="L32"><span class="lineNum">      32</span> <span class="tlaGNC">          25 :     std::size_t size() const noexcept { return count_; }</span></span>
+<span id="L33"><span class="lineNum">      33</span> <span class="tlaGNC">           3 :     std::size_t capacity() const noexcept { return capacity_; }</span></span>
+<span id="L34"><span class="lineNum">      34</span> <span class="tlaGNC">           5 :     bool empty() const noexcept { return count_ == 0; }</span></span>
+<span id="L35"><span class="lineNum">      35</span>              : </span>
+<span id="L36"><span class="lineNum">      36</span>              :     void write_text(std::ostream&amp; os) const;</span>
+<span id="L37"><span class="lineNum">      37</span>              :     void read_text(std::istream&amp; is);</span>
+<span id="L38"><span class="lineNum">      38</span>              :     void write_binary(std::ostream&amp; os) const;</span>
+<span id="L39"><span class="lineNum">      39</span>              :     void read_binary(std::istream&amp; is);</span>
+<span id="L40"><span class="lineNum">      40</span>              : </span>
+<span id="L41"><span class="lineNum">      41</span>              :     friend std::ostream&amp; operator&lt;&lt;(std::ostream&amp; os, const HashTable&amp; ht);</span>
+<span id="L42"><span class="lineNum">      42</span>              :     friend std::istream&amp; operator&gt;&gt;(std::istream&amp; is, HashTable&amp; ht);</span>
+<span id="L43"><span class="lineNum">      43</span>              : </span>
+<span id="L44"><span class="lineNum">      44</span>              :     struct Entry {</span>
+<span id="L45"><span class="lineNum">      45</span>              :         int key;</span>
+<span id="L46"><span class="lineNum">      46</span>              :         int value;</span>
+<span id="L47"><span class="lineNum">      47</span>              :         bool occupied;</span>
+<span id="L48"><span class="lineNum">      48</span> <span class="tlaGNC">        1120 :         Entry() : key(0), value(0), occupied(false) {}</span></span>
+<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">         600 :         Entry(int k, int v) : key(k), value(v), occupied(true) {}</span></span>
+<span id="L50"><span class="lineNum">      50</span>              :     };</span>
+<span id="L51"><span class="lineNum">      51</span>              : </span>
+<span id="L52"><span class="lineNum">      52</span>              :     struct ChainNode {</span>
+<span id="L53"><span class="lineNum">      53</span>              :         int key;</span>
+<span id="L54"><span class="lineNum">      54</span>              :         int value;</span>
+<span id="L55"><span class="lineNum">      55</span>              :         ChainNode* next;</span>
+<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">        5136 :         ChainNode(int k, int v, ChainNode* n = nullptr)</span></span>
+<span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">        5136 :             : key(k), value(v), next(n) {}</span></span>
+<span id="L58"><span class="lineNum">      58</span>              :     };</span>
+<span id="L59"><span class="lineNum">      59</span>              : </span>
+<span id="L60"><span class="lineNum">      60</span>              :     using ChainNodePtr = ChainNode*;</span>
+<span id="L61"><span class="lineNum">      61</span>              : </span>
+<span id="L62"><span class="lineNum">      62</span>              : private:</span>
+<span id="L63"><span class="lineNum">      63</span>              :     std::uint64_t hash(int key) const;</span>
+<span id="L64"><span class="lineNum">      64</span>              :     void rehash();</span>
+<span id="L65"><span class="lineNum">      65</span>              : </span>
+<span id="L66"><span class="lineNum">      66</span>              :     ChainNode** buckets_;</span>
+<span id="L67"><span class="lineNum">      67</span>              :     Entry* slots_;</span>
+<span id="L68"><span class="lineNum">      68</span>              :     std::size_t capacity_;</span>
+<span id="L69"><span class="lineNum">      69</span>              :     std::size_t count_;</span>
+<span id="L70"><span class="lineNum">      70</span>              :     CollisionMode mode_;</span>
+<span id="L71"><span class="lineNum">      71</span>              : };</span>
+<span id="L72"><span class="lineNum">      72</span>              : </span>
+<span id="L73"><span class="lineNum">      73</span>              : } // namespace lab3</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-0</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>
