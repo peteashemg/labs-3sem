@@ -5,39 +5,24 @@
 using namespace std;
 
 const Processor& Computer::getProcessor() const { return processor_; }
-
 const Motherboard& Computer::getMotherboard() const { return motherboard_; }
-
 const Ram& Computer::getRam() const { return ram_; }
-
 const Gpu& Computer::getGpu() const { return gpu_; }
-
 const PowerSupply& Computer::getPowerSupply() const { return powerSupply_; }
-
 const Storage& Computer::getStorage() const { return storage_; }
 
 bool Computer::hasProcessor() const { return hasProcessor_; }
-
 bool Computer::hasMotherboard() const { return hasMotherboard_; }
-
 bool Computer::hasRam() const { return hasRam_; }
-
 bool Computer::hasDiscreteGpu() const { return hasGpu_; }
-
 bool Computer::hasPowerSupply() const { return hasPowerSupply_; }
-
 bool Computer::hasStorage() const { return hasStorage_; }
 
 void Computer::setProcessor(const Processor& value) { processor_ = value; hasProcessor_ = true; }
-
 void Computer::setMotherboard(const Motherboard& value) { motherboard_ = value; hasMotherboard_ = true; }
-
 void Computer::setRam(const Ram& value) { ram_ = value; hasRam_ = true; }
-
 void Computer::setGpu(const Gpu& value) { gpu_ = value; hasGpu_ = true; }
-
 void Computer::setPowerSupply(const PowerSupply& value) { powerSupply_ = value; hasPowerSupply_ = true; }
-
 void Computer::setStorage(const Storage& value) { storage_ = value; hasStorage_ = true; }
 
 int Computer::getTotalPowerDraw() const {
