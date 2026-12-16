@@ -45,7 +45,6 @@ int main() {
     GamingPCBuilder gamingBuilder;
     ServerHomeBuilder serverBuilder;
     const Gpu powerfulGpu{"NVIDIA RTX 4090", 450, 100.0, 1800.0};
-
     int choice = -1;
     while (true) {
         printMenu();

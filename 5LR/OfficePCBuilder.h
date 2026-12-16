@@ -11,7 +11,6 @@ public:
     void setStorage() override;
     Computer getResult() override;
     const Computer& getCurrentState() const override;
-
     // ручная замена комплектующих (применяется при следующей сборке после стандартных шагов)
     void installCustomGpu(const Gpu& gpu);
     void installCustomPowerSupply(const PowerSupply& powerSupply);
