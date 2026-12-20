@@ -6,3 +6,5 @@ part3
 lab2
 bench_hash
 result_*.txt
+.DS_Store
+**/.DS_Store
