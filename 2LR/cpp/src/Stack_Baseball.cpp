@@ -1,61 +1,69 @@
 #include "Stack_Baseball.h"
 
+#include <exception>
+#include <stdexcept>
 #include <string>
 
 using namespace std;
 
 Stack::~Stack()
 {
-    while (top != nullptr)
+    while (top_ != nullptr)
     {
-        StackNode* tmp = top;
-        top = top->next;
+        StackNode* tmp = top_;
+        top_ = top_->next;
         delete tmp;
     }
-    size = 0;
+    count_ = 0;
 }
 
 void Stack::push(int value)
 {
     StackNode* node = new StackNode;
     node->val = value;
-    node->next = top;
-    top = node;
-    ++size;
+    node->next = top_;
+    top_ = node;
+    ++count_;
 }
 
 int Stack::pop()
 {
-    if (top == nullptr)
-        return 0;
-    StackNode* tmp = top;
+    if (top_ == nullptr)
+        throw underflow_error("Stack::pop: стек пуст");
+    StackNode* tmp = top_;
     int value = tmp->val;
-    top = top->next;
+    top_ = top_->next;
     delete tmp;
-    --size;
+    --count_;
     return value;
 }
 
 int Stack::peek() const
 {
-    if (top == nullptr)
-        return 0;
-    return top->val;
+    if (top_ == nullptr)
+        throw underflow_error("Stack::peek: стек пуст");
+    return top_->val;
 }
 
 bool Stack::empty() const
 {
-    return top == nullptr;
+    return top_ == nullptr;
+}
+
+int Stack::size() const
+{
+    return count_;
 }
 
 int baseballScore(const vector<string>& ops)
 {
     Stack st;
-    for (size_t i = 0; i < ops.size(); ++i)
+    for (const string& op : ops)
     {
-        const string& op = ops[i];
         if (op == "+")
         {
+            if (st.size() < 2)
+                throw invalid_argument("операция '+' требует два предыдущих очка");
             int a = st.pop();
             int b = st.peek();
             st.push(a);
@@ -63,15 +71,31 @@ int baseballScore(const vector<string>& ops)
         }
         else if (op == "D")
         {
+            if (st.size() < 1)
+                throw invalid_argument("операция 'D' требует предыдущее очко");
             st.push(st.peek() * 2);
         }
         else if (op == "C")
         {
+            if (st.size() < 1)
+                throw invalid_argument("операция 'C' требует предыдущее очко");
             st.pop();
         }
         else
         {
-            st.push(stoi(op));
+            size_t pos = 0;
+            int value = 0;
+            try
+            {
+                value = stoi(op, &pos);
+            }
+            catch (const exception&)
+            {
+                throw invalid_argument("неизвестная операция: " + op);
+            }
+            if (pos != op.size())
+                throw invalid_argument("неизвестная операция: " + op);
+            st.push(value);
         }
     }
 

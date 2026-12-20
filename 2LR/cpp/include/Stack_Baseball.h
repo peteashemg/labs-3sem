@@ -10,12 +10,9 @@ struct StackNode {
     StackNode* next = nullptr;
 };
 
-// стек на связном списке
+// стек на связном списке; пустой стек при pop/peek — исключение
 class Stack {
 public:
-    StackNode* top = nullptr;
-    int size = 0;
-
     Stack() = default;
     Stack(const Stack&) = delete;
     Stack& operator=(const Stack&) = delete;
@@ -24,12 +21,18 @@ public:
     ~Stack();
 
     void push(int value);
-    int pop();
-    int peek() const;
+    int pop();              // std::underflow_error, если стек пуст
+    int peek() const;       // std::underflow_error, если стек пуст
     bool empty() const;
+    int size() const;
+
+private:
+    StackNode* top_ = nullptr;
+    int count_ = 0;
 };
 
-// решение задачи "Бейсбол": возвращает сумму очков
+// решение задачи "Бейсбол": возвращает сумму очков.
+// Бросает std::invalid_argument при неизвестной операции или нехватке очков для "+", "D", "C".
 int baseballScore(const std::vector<std::string>& ops);
 
 #endif

@@ -18,17 +18,6 @@ enum CollisionMode {
 // хеш-таблица со строковыми ключами и целочисленными значениями
 class HashTable {
 public:
-    struct Entry {
-        std::string key;
-        int value = 0;
-        bool used = false;
-    };
-
-    std::vector<Entry> table;
-    size_t cap = 0;
-    size_t count = 0;
-    CollisionMode mode = LINEAR_PROBING;
-
     HashTable() = default;
     HashTable(size_t capacity, CollisionMode m);
     HashTable(const HashTable&) = delete;
@@ -41,7 +30,22 @@ public:
     bool find(const std::string& key, int& out) const;
     bool erase(const std::string& key);
 
+    size_t size() const { return count; }
+    size_t capacity() const { return cap; }
+    CollisionMode collisionMode() const { return mode; }
+
 private:
+    struct Entry {
+        std::string key;
+        int value = 0;
+        bool used = false;
+    };
+
+    std::vector<Entry> table;
+    size_t cap = 0;
+    size_t count = 0;
+    CollisionMode mode = LINEAR_PROBING;
+
     size_t hash1(const std::string& key) const;
     size_t hash2(const std::string& key) const;
     size_t probe(const std::string& key, size_t i) const;

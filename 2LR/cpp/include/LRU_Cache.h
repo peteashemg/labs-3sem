@@ -15,12 +15,6 @@ struct LRUNode {
 // LRU-кэш: двусвязный список + хеш-таблица, операции за O(1)
 class LRUCache {
 public:
-    int capacity = 0;
-    int count = 0;
-    LRUNode* head = nullptr; // самый свежий
-    LRUNode* tail = nullptr; // самый старый
-    std::unordered_map<int, LRUNode*> map;
-
     LRUCache() = default;
     explicit LRUCache(int cap);
     LRUCache(const LRUCache&) = delete;
@@ -32,7 +26,16 @@ public:
     void set(int key, int value);
     bool get(int key, int& out);
 
+    int capacity() const { return capacity_; }
+    int size() const { return count_; }
+
 private:
+    int capacity_ = 0;
+    int count_ = 0;
+    LRUNode* head_ = nullptr; // самый свежий
+    LRUNode* tail_ = nullptr; // самый старый
+    std::unordered_map<int, LRUNode*> map_;
+
     void moveToFront(LRUNode* node);
     void removeNode(LRUNode* node);
     void pushFront(LRUNode* node);

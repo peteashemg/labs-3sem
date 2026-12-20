@@ -2,9 +2,12 @@ package main
 
 import (
 	"bufio"
+	"errors"
 	"fmt"
 	"os"
+	"sort"
 	"strconv"
+	"strings"
 )
 
 // узел связного списка для стека
@@ -25,52 +28,68 @@ func (s *Stack) Push(value int) {
 	s.size++
 }
 
-func (s *Stack) Pop() int {
+var errEmptyStack = errors.New("стек пуст")
+
+func (s *Stack) Pop() (int, error) {
 	if s.top == nil {
-		return 0
+		return 0, errEmptyStack
 	}
 	value := s.top.val
 	s.top = s.top.next
 	s.size--
-	return value
+	return value, nil
 }
 
-func (s *Stack) Peek() int {
+func (s *Stack) Peek() (int, error) {
 	if s.top == nil {
-		return 0
+		return 0, errEmptyStack
 	}
-	return s.top.val
+	return s.top.val, nil
 }
 
 func (s *Stack) Empty() bool {
 	return s.top == nil
 }
 
-// решение задачи "Бейсбол": возвращает сумму очков
-func baseballScore(ops []string) int {
+// решение задачи "Бейсбол": возвращает сумму очков; ошибка при неверной операции
+func baseballScore(ops []string) (int, error) {
 	st := &Stack{}
 	for _, op := range ops {
 		switch op {
 		case "+":
-			a := st.Pop()
-			b := st.Peek()
+			if st.size < 2 {
+				return 0, errors.New("операция '+' требует два предыдущих очка")
+			}
+			a, _ := st.Pop()
+			b, _ := st.Peek()
 			st.Push(a)
 			st.Push(a + b)
 		case "D":
-			st.Push(st.Peek() * 2)
+			if st.size < 1 {
+				return 0, errors.New("операция 'D' требует предыдущее очко")
+			}
+			top, _ := st.Peek()
+			st.Push(top * 2)
 		case "C":
+			if st.size < 1 {
+				return 0, errors.New("операция 'C' требует предыдущее очко")
+			}
 			st.Pop()
 		default:
-			n, _ := strconv.Atoi(op)
+			n, err := strconv.Atoi(op)
+			if err != nil {
+				return 0, fmt.Errorf("неизвестная операция: %s", op)
+			}
 			st.Push(n)
 		}
 	}
 
 	total := 0
 	for !st.Empty() {
-		total += st.Pop()
+		v, _ := st.Pop()
+		total += v
 	}
-	return total
+	return total, nil
 }
 
 // АТД Множество на срезе (без дубликатов)
@@ -113,55 +132,84 @@ func (s *Set) Print() {
 	fmt.Print("}")
 }
 
-// backtracking: ищем подмножество с суммой target
-func findSubset(s *Set, idx, target int, cur []int) ([]int, bool) {
-	if target == 0 {
-		res := make([]int, len(cur))
-		copy(res, cur)
-		return res, true
-	}
-	if idx >= len(s.data) || target < 0 {
-		return nil, false
-	}
+// Len возвращает количество элементов
+func (s *Set) Len() int { return len(s.data) }
 
-	cur = append(cur, s.data[idx])
-	if res, ok := findSubset(s, idx+1, target-s.data[idx], cur); ok {
-		return res, true
+// Del удаляет значение; возвращает false, если его не было
+func (s *Set) Del(value int) bool {
+	for i, v := range s.data {
+		if v == value {
+			s.data = append(s.data[:i], s.data[i+1:]...)
+			return true
+		}
 	}
-	cur = cur[:len(cur)-1]
-
-	return findSubset(s, idx+1, target, cur)
+	return false
 }
 
-// разбиение множества на два непересекающихся подмножества с равной суммой
-func partitionEqualSum(s *Set) ([]int, []int, bool) {
-	total := s.Sum()
-	if total%2 != 0 {
-		return nil, nil, false
+// placeParts раскладывает элементы (по убыванию) по корзинам с суммой target (backtracking)
+func placeParts(a []int, idx, target int, sums []int, parts [][]int) bool {
+	if idx == len(a) {
+		return true
 	}
-
-	a, ok := findSubset(s, 0, total/2, nil)
-	if !ok {
-		return nil, nil, false
-	}
-
-	// остаток — во второе подмножество
-	used := make([]bool, len(a))
-	b := []int{}
-	for _, v := range s.data {
-		found := false
-		for j, av := range a {
-			if !used[j] && av == v {
-				used[j] = true
-				found = true
-				break
+	x := a[idx]
+	for j := range sums {
+		if sums[j]+x > target {
+			continue
+		}
+		// пропускаем симметричные пустые корзины
+		if sums[j] == 0 && len(parts[j]) == 0 {
+			dup := false
+			for p := 0; p < j; p++ {
+				if len(parts[p]) == 0 {
+					dup = true
+					break
+				}
+			}
+			if dup {
+				continue
 			}
 		}
-		if !found {
-			b = append(b, v)
+		sums[j] += x
+		parts[j] = append(parts[j], x)
+		if placeParts(a, idx+1, target, sums, parts) {
+			return true
 		}
+		sums[j] -= x
+		parts[j] = parts[j][:len(parts[j])-1]
 	}
-	return a, b, true
+	return false
+}
+
+// partitionIntoEqualSums: разбиение множества на k непересекающихся подмножеств с равной суммой
+func partitionIntoEqualSums(s *Set, k int) ([][]int, bool) {
+	if k <= 0 {
+		return nil, false
+	}
+	a := append([]int(nil), s.data...)
+	total := s.Sum()
+	if total%k != 0 || k > len(a) {
+		return nil, false
+	}
+	target := total / k
+	sort.Sort(sort.Reverse(sort.IntSlice(a)))
+	if len(a) == 0 || a[0] > target {
+		return nil, false
+	}
+	sums := make([]int, k)
+	parts := make([][]int, k)
+	if !placeParts(a, 0, target, sums, parts) {
+		return nil, false
+	}
+	return parts, true
+}
+
+// formatInts печатает срез в виде {a, b, c}
+func formatInts(v []int) string {
+	parts := make([]string, len(v))
+	for i, x := range v {
+		parts[i] = strconv.Itoa(x)
+	}
+	return "{" + strings.Join(parts, ", ") + "}"
 }
 
 // все подмножества массива (включая пустое)
@@ -431,7 +479,11 @@ func main() {
 		sc.Scan()
 		ops = append(ops, sc.Text())
 	}
-	fmt.Println("сумма очков:", baseballScore(ops))
+	if score, err := baseballScore(ops); err != nil {
+		fmt.Println("ERR:", err)
+	} else {
+		fmt.Println("сумма очков:", score)
+	}
 
 	// Шаг 2: разбиение множества
 	fmt.Println()
@@ -450,25 +502,19 @@ func main() {
 	s.Print()
 	fmt.Println()
 
-	a, b, ok := partitionEqualSum(s)
-	if ok {
-		fmt.Print("подмножество 1: {")
-		for i, v := range a {
-			if i > 0 {
-				fmt.Print(", ")
-			}
-			fmt.Print(v)
+	any := false
+	for k := 2; k <= s.Len(); k++ {
+		parts, ok := partitionIntoEqualSums(s, k)
+		if !ok {
+			continue
 		}
-		fmt.Println("}")
-		fmt.Print("подмножество 2: {")
-		for i, v := range b {
-			if i > 0 {
-				fmt.Print(", ")
-			}
-			fmt.Print(v)
+		any = true
+		fmt.Printf("разбиение на %d части (сумма каждой %d):\n", k, s.Sum()/k)
+		for p, part := range parts {
+			fmt.Printf("  подмножество %d: %s\n", p+1, formatInts(part))
 		}
-		fmt.Println("}")
-	} else {
+	}
+	if !any {
 		fmt.Println("ERR: разбиение невозможно")
 	}
 

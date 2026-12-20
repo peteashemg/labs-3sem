@@ -229,3 +229,131 @@ func (l *DoublyLinkedList) Load(values []int) error {
 	}
 	return nil
 }
+
+// ---- Дополнительные операции: приводят набор операций LinkedList к набору C++ ----
+
+// Empty сообщает, пуст ли список.
+func (l *LinkedList) Empty() bool { return l.size == 0 }
+
+// Front возвращает первый элемент.
+func (l *LinkedList) Front() (int, error) {
+	if l.head == nil {
+		return 0, ErrEmpty
+	}
+	return l.head.value, nil
+}
+
+// Back возвращает последний элемент.
+func (l *LinkedList) Back() (int, error) {
+	if l.tail == nil {
+		return 0, ErrEmpty
+	}
+	return l.tail.value, nil
+}
+
+// PopBack удаляет последний элемент. Для односвязного списка это O(n):
+// нужно найти предпоследний узел.
+func (l *LinkedList) PopBack() (int, error) {
+	if l.head == nil {
+		return 0, ErrEmpty
+	}
+	v := l.tail.value
+	if l.head == l.tail {
+		l.head, l.tail = nil, nil
+	} else {
+		prev, _ := l.nodeAt(l.size - 2)
+		prev.next = nil
+		l.tail = prev
+	}
+	l.size--
+	return v, nil
+}
+
+// Empty сообщает, пуст ли список.
+func (l *DoublyLinkedList) Empty() bool { return l.size == 0 }
+
+// Front возвращает первый элемент.
+func (l *DoublyLinkedList) Front() (int, error) {
+	if l.head == nil {
+		return 0, ErrEmpty
+	}
+	return l.head.value, nil
+}
+
+// Back возвращает последний элемент.
+func (l *DoublyLinkedList) Back() (int, error) {
+	if l.tail == nil {
+		return 0, ErrEmpty
+	}
+	return l.tail.value, nil
+}
+
+// nodeAt возвращает узел с индексом i; обход идёт с ближайшего конца.
+func (l *DoublyLinkedList) nodeAt(i int) (*dnode, error) {
+	if i < 0 || i >= l.size {
+		return nil, ErrIndex
+	}
+	if i < l.size/2 {
+		p := l.head
+		for ; i > 0; i-- {
+			p = p.next
+		}
+		return p, nil
+	}
+	p := l.tail
+	for j := l.size - 1; j > i; j-- {
+		p = p.prev
+	}
+	return p, nil
+}
+
+// At возвращает элемент с индексом i.
+func (l *DoublyLinkedList) At(i int) (int, error) {
+	n, err := l.nodeAt(i)
+	if err != nil {
+		return 0, err
+	}
+	return n.value, nil
+}
+
+// Insert вставляет значение v перед позицией i (0 <= i <= size).
+func (l *DoublyLinkedList) Insert(i, v int) error {
+	if i < 0 || i > l.size {
+		return ErrIndex
+	}
+	if i == l.size {
+		l.PushBack(v)
+		return nil
+	}
+	if i == 0 {
+		l.PushFront(v)
+		return nil
+	}
+	next, _ := l.nodeAt(i)
+	prev := next.prev
+	n := &dnode{value: v, prev: prev, next: next}
+	prev.next = n
+	next.prev = n
+	l.size++
+	return nil
+}
+
+// Erase удаляет элемент с индексом i.
+func (l *DoublyLinkedList) Erase(i int) error {
+	n, err := l.nodeAt(i)
+	if err != nil {
+		return err
+	}
+	if n.prev != nil {
+		n.prev.next = n.next
+	} else {
+		l.head = n.next
+	}
+	if n.next != nil {
+		n.next.prev = n.prev
+	} else {
+		l.tail = n.prev
+	}
+	l.size--
+	return nil
+}

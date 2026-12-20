@@ -1,0 +1,8 @@
+*.o
+build/
+part1
+part2
+part3
+lab2
+bench_hash
+result_*.txt

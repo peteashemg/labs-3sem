@@ -22,6 +22,7 @@ endif()
 add_library(datastructs STATIC
     src/array.cpp
     src/linked_list.cpp
+    src/doubly_linked_list.cpp
     src/stack.cpp
     src/queue.cpp
     src/hash_table.cpp

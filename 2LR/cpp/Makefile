@@ -16,7 +16,7 @@ run: $(TARGET)
 	./$(TARGET)
 
 clean:
-	rm -f $(OBJ) $(TARGET)
+	rm -f $(OBJ) $(TARGET) bench_hash
 
 .PHONY: all run clean bench
 

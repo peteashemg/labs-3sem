@@ -5,6 +5,7 @@
 #include "HashTable_Convolution.h"
 #include "LRU_Cache.h"
 
+#include <exception>
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -53,7 +54,14 @@ int main(int argc, char* argv[])
         cin >> op;
         ops.push_back(op);
     }
-    cout << "сумма очков: " << baseballScore(ops) << endl;
+    try
+    {
+        cout << "сумма очков: " << baseballScore(ops) << endl;
+    }
+    catch (const exception& e)
+    {
+        cout << "ERR: " << e.what() << endl;
+    }
 
     // Шаг 2: разбиение множества
     cout << endl << "=== Шаг 2: Разбиение множества ===" << endl;

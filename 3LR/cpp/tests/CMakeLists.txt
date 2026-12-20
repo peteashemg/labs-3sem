@@ -16,6 +16,7 @@ include(GoogleTest)
 set(TEST_SOURCES
     test_array.cpp
     test_linked_list.cpp
+    test_doubly_linked_list.cpp
     test_stack.cpp
     test_queue.cpp
     test_hash_table.cpp
@@ -35,11 +36,5 @@ target_include_directories(lab3_tests BEFORE PRIVATE
     ${googletest_SOURCE_DIR}/googletest/include
 )
 
-get_target_property(_gtest_inc GTest::gtest INTERFACE_INCLUDE_DIRECTORIES)
-if(_gtest_inc)
-    list(REMOVE_ITEM _gtest_inc "/usr/local/include")
-    set_target_properties(GTest::gtest PROPERTIES
-        INTERFACE_INCLUDE_DIRECTORIES "${_gtest_inc}")
-endif()
 
 gtest_discover_tests(lab3_tests)
