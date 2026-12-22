@@ -63,7 +63,7 @@
 				
 				<option value="file3">lab3go/ds/hashtable.go (100.0%)</option>
 				
-				<option value="file4">lab3go/ds/linkedlist.go (96.5%)</option>
+				<option value="file4">lab3go/ds/linkedlist.go (96.1%)</option>
 				
 				<option value="file5">lab3go/ds/queue.go (100.0%)</option>
 				
@@ -102,34 +102,34 @@ import (
         "lab3go/ds"
 )
 
-func main() {
-        <span class="cov0" title="0">tree := ds.NewBinaryTree(5, 3, 8, 1, 4)
+func main() <span class="cov0" title="0">{
+        tree := ds.NewBinaryTree(5, 3, 8, 1, 4)
         table := ds.NewHashTable()
         table.Insert(1, 100)
         table.Insert(2, 200)
-</span>
-        <span class="cov0" title="0">var buf bytes.Buffer
-        if err := ds.SaveText(&amp;buf, tree); err != nil </span>{
-                <span class="cov0" title="0">log.Fatal(err)
-</span>        }
+
+        var buf bytes.Buffer
+        if err := ds.SaveText(&amp;buf, tree); err != nil </span><span class="cov0" title="0">{
+                log.Fatal(err)
+        }</span>
         <span class="cov0" title="0">fmt.Printf("tree text:\n%s", buf.String())
-</span>
-        <span class="cov0" title="0">restored := ds.NewBinaryTree()
-        if err := ds.LoadText(&amp;buf, restored); err != nil </span>{
-                <span class="cov0" title="0">log.Fatal(err)
-</span>        }
+
+        restored := ds.NewBinaryTree()
+        if err := ds.LoadText(&amp;buf, restored); err != nil </span><span class="cov0" title="0">{
+                log.Fatal(err)
+        }</span>
         <span class="cov0" title="0">fmt.Println("tree inorder:", restored.Inorder())
-</span>
-        <span class="cov0" title="0">buf.Reset()
-        if err := ds.SaveBinary(&amp;buf, table); err != nil </span>{
-                <span class="cov0" title="0">log.Fatal(err)
-</span>        }
+
+        buf.Reset()
+        if err := ds.SaveBinary(&amp;buf, table); err != nil </span><span class="cov0" title="0">{
+                log.Fatal(err)
+        }</span>
         <span class="cov0" title="0">fmt.Printf("hash binary: %d bytes\n", buf.Len())
-</span>
-        <span class="cov0" title="0">rt := ds.NewHashTable()
-        if err := ds.LoadBinary(&amp;buf, rt); err != nil </span>{
-                <span class="cov0" title="0">log.Fatal(err)
-</span>        }
+
+        rt := ds.NewHashTable()
+        if err := ds.LoadBinary(&amp;buf, rt); err != nil </span><span class="cov0" title="0">{
+                log.Fatal(err)
+        }</span>
         <span class="cov0" title="0">v, ok := rt.Find(2)
         fmt.Println("hash[2] =", v, ok)</span>
 }
@@ -142,80 +142,80 @@ type Array struct {
         data []int
 }
 
-func NewArray(values ...int) *Array {
-        <span class="cov6" title="6">d := make([]int, len(values))
+func NewArray(values ...int) *Array <span class="cov6" title="6">{
+        d := make([]int, len(values))
         copy(d, values)
         return &amp;Array{data: d}
-</span>}
+}</span>
 
-func (a *Array) Len() int { <span class="cov5" title="4">return len(a.data) }</span>
-func (a *Array) Cap() int { <span class="cov1" title="1">return cap(a.data) }</span>
+func (a *Array) Len() int <span class="cov5" title="4">{ return len(a.data) }</span>
+func (a *Array) Cap() int <span class="cov1" title="1">{ return cap(a.data) }</span>
 
-func (a *Array) Reserve(n int) {
-        <span class="cov3" title="2">if n &gt; cap(a.data) </span>{
-                <span class="cov1" title="1">nd := make([]int, len(a.data), n)
+func (a *Array) Reserve(n int) <span class="cov3" title="2">{
+        if n &gt; cap(a.data) </span><span class="cov1" title="1">{
+                nd := make([]int, len(a.data), n)
                 copy(nd, a.data)
                 a.data = nd
-</span>        }
+        }</span>
 }
 
-func (a *Array) PushBack(v int) { <span class="cov1" title="1">a.data = append(a.data, v) }</span>
+func (a *Array) PushBack(v int) <span class="cov1" title="1">{ a.data = append(a.data, v) }</span>
 
-func (a *Array) PopBack() (int, error) {
-        <span class="cov3" title="2">if len(a.data) == 0 </span>{
-                <span class="cov1" title="1">return 0, ErrEmpty
-</span>        }
+func (a *Array) PopBack() (int, error) <span class="cov3" title="2">{
+        if len(a.data) == 0 </span><span class="cov1" title="1">{
+                return 0, ErrEmpty
+        }</span>
         <span class="cov1" title="1">v := a.data[len(a.data)-1]
         a.data = a.data[:len(a.data)-1]
         return v, nil</span>
 }
 
-func (a *Array) At(i int) (int, error) {
-        <span class="cov4" title="3">if i &lt; 0 || i &gt;= len(a.data) </span>{
-                <span class="cov3" title="2">return 0, ErrIndex
-</span>        }
+func (a *Array) At(i int) (int, error) <span class="cov4" title="3">{
+        if i &lt; 0 || i &gt;= len(a.data) </span><span class="cov3" title="2">{
+                return 0, ErrIndex
+        }</span>
         <span class="cov1" title="1">return a.data[i], nil</span>
 }
 
-func (a *Array) Set(i, v int) error {
-        <span class="cov4" title="3">if i &lt; 0 || i &gt;= len(a.data) </span>{
-                <span class="cov3" title="2">return ErrIndex
-</span>        }
+func (a *Array) Set(i, v int) error <span class="cov4" title="3">{
+        if i &lt; 0 || i &gt;= len(a.data) </span><span class="cov3" title="2">{
+                return ErrIndex
+        }</span>
         <span class="cov1" title="1">a.data[i] = v
         return nil</span>
 }
 
-func (a *Array) Insert(i, v int) error {
-        <span class="cov5" title="4">if i &lt; 0 || i &gt; len(a.data) </span>{
-                <span class="cov3" title="2">return ErrIndex
-</span>        }
+func (a *Array) Insert(i, v int) error <span class="cov5" title="4">{
+        if i &lt; 0 || i &gt; len(a.data) </span><span class="cov3" title="2">{
+                return ErrIndex
+        }</span>
         <span class="cov3" title="2">a.data = append(a.data, 0)
         copy(a.data[i+1:], a.data[i:])
         a.data[i] = v
         return nil</span>
 }
 
-func (a *Array) Erase(i int) error {
-        <span class="cov4" title="3">if i &lt; 0 || i &gt;= len(a.data) </span>{
-                <span class="cov3" title="2">return ErrIndex
-</span>        }
+func (a *Array) Erase(i int) error <span class="cov4" title="3">{
+        if i &lt; 0 || i &gt;= len(a.data) </span><span class="cov3" title="2">{
+                return ErrIndex
+        }</span>
         <span class="cov1" title="1">copy(a.data[i:], a.data[i+1:])
         a.data = a.data[:len(a.data)-1]
         return nil</span>
 }
 
-func (a *Array) Clear() { <span class="cov1" title="1">a.data = a.data[:0] }</span>
+func (a *Array) Clear() <span class="cov1" title="1">{ a.data = a.data[:0] }</span>
 
-func (a *Array) Values() []int {
-        <span class="cov10" title="17">out := make([]int, len(a.data))
+func (a *Array) Values() []int <span class="cov10" title="17">{
+        out := make([]int, len(a.data))
         copy(out, a.data)
         return out
-</span>}
+}</span>
 
-func (a *Array) Load(values []int) error {
-        <span class="cov6" title="5">a.data = append(a.data[:0], values...)
+func (a *Array) Load(values []int) error <span class="cov6" title="5">{
+        a.data = append(a.data[:0], values...)
         return nil
-</span>}
+}</span>
 </pre>
 		
 		<pre class="file" id="file2" style="display: none">package ds
@@ -231,25 +231,25 @@ type bstNode struct {
         left, right *bstNode
 }
 
-func NewBinaryTree(values ...int) *BinaryTree {
-        <span class="cov3" title="3">t := &amp;BinaryTree{}
-        for _, v := range values </span>{
-                <span class="cov5" title="10">t.Insert(v)
-</span>        }
+func NewBinaryTree(values ...int) *BinaryTree <span class="cov3" title="3">{
+        t := &amp;BinaryTree{}
+        for _, v := range values </span><span class="cov5" title="10">{
+                t.Insert(v)
+        }</span>
         <span class="cov3" title="3">return t</span>
 }
 
 // Insert возвращает false, если значение уже есть.
-func (t *BinaryTree) Insert(v int) bool {
-        <span class="cov7" title="20">p := &amp;t.root
-        for *p != nil </span>{
-                <span class="cov7" title="19">switch </span>{
-                case v &lt; (*p).value:
-                        <span class="cov5" title="9">p = &amp;(*p).left</span>
-                case v &gt; (*p).value:
-                        <span class="cov5" title="9">p = &amp;(*p).right</span>
-                default:
-                        <span class="cov1" title="1">return false</span>
+func (t *BinaryTree) Insert(v int) bool <span class="cov7" title="20">{
+        p := &amp;t.root
+        for *p != nil </span><span class="cov7" title="19">{
+                switch </span>{
+                case v &lt; (*p).value:<span class="cov5" title="9">
+                        p = &amp;(*p).left</span>
+                case v &gt; (*p).value:<span class="cov5" title="9">
+                        p = &amp;(*p).right</span>
+                default:<span class="cov1" title="1">
+                        return false</span>
                 }
         }
         <span class="cov7" title="19">*p = &amp;bstNode{value: v}
@@ -257,50 +257,50 @@ func (t *BinaryTree) Insert(v int) bool {
         return true</span>
 }
 
-func (t *BinaryTree) Contains(v int) bool {
-        <span class="cov2" title="2">for n := t.root; n != nil; </span>{
-                <span class="cov4" title="6">switch </span>{
-                case v &lt; n.value:
-                        <span class="cov3" title="3">n = n.left</span>
-                case v &gt; n.value:
-                        <span class="cov2" title="2">n = n.right</span>
-                default:
-                        <span class="cov1" title="1">return true</span>
+func (t *BinaryTree) Contains(v int) bool <span class="cov2" title="2">{
+        for n := t.root; n != nil; </span><span class="cov4" title="6">{
+                switch </span>{
+                case v &lt; n.value:<span class="cov3" title="3">
+                        n = n.left</span>
+                case v &gt; n.value:<span class="cov2" title="2">
+                        n = n.right</span>
+                default:<span class="cov1" title="1">
+                        return true</span>
                 }
         }
         <span class="cov1" title="1">return false</span>
 }
 
-func (t *BinaryTree) Erase(v int) bool {
-        <span class="cov4" title="5">var removed bool
+func (t *BinaryTree) Erase(v int) bool <span class="cov4" title="5">{
+        var removed bool
         t.root, removed = bstRemove(t.root, v)
-        if removed </span>{
-                <span class="cov4" title="4">t.size--
-</span>        }
+        if removed </span><span class="cov4" title="4">{
+                t.size--
+        }</span>
         <span class="cov4" title="5">return removed</span>
 }
 
-func bstRemove(n *bstNode, v int) (*bstNode, bool) {
-        <span class="cov6" title="13">if n == nil </span>{
-                <span class="cov1" title="1">return nil, false
-</span>        }
+func bstRemove(n *bstNode, v int) (*bstNode, bool) <span class="cov6" title="13">{
+        if n == nil </span><span class="cov1" title="1">{
+                return nil, false
+        }</span>
         <span class="cov6" title="12">var removed bool
         switch </span>{
-        case v &lt; n.value:
-                <span class="cov4" title="4">n.left, removed = bstRemove(n.left, v)</span>
-        case v &gt; n.value:
-                <span class="cov3" title="3">n.right, removed = bstRemove(n.right, v)</span>
-        default:
-                <span class="cov4" title="5">if n.left == nil </span>{
-                        <span class="cov4" title="4">return n.right, true
-</span>                }
-                <span class="cov1" title="1">if n.right == nil </span>{
-                        <span class="cov0" title="0">return n.left, true
-</span>                }
+        case v &lt; n.value:<span class="cov4" title="4">
+                n.left, removed = bstRemove(n.left, v)</span>
+        case v &gt; n.value:<span class="cov3" title="3">
+                n.right, removed = bstRemove(n.right, v)</span>
+        default:<span class="cov4" title="5">
+                if n.left == nil </span><span class="cov4" title="4">{
+                        return n.right, true
+                }</span>
+                <span class="cov1" title="1">if n.right == nil </span><span class="cov0" title="0">{
+                        return n.left, true
+                }</span>
                 <span class="cov1" title="1">m := n.right
-                for m.left != nil </span>{
-                        <span class="cov1" title="1">m = m.left
-</span>                }
+                for m.left != nil </span><span class="cov1" title="1">{
+                        m = m.left
+                }</span>
                 <span class="cov1" title="1">n.value = m.value
                 n.right, _ = bstRemove(n.right, m.value)
                 return n, true</span>
@@ -308,67 +308,67 @@ func bstRemove(n *bstNode, v int) (*bstNode, bool) {
         <span class="cov5" title="7">return n, removed</span>
 }
 
-func (t *BinaryTree) Len() int    { <span class="cov3" title="3">return t.size }</span>
-func (t *BinaryTree) Height() int { <span class="cov2" title="2">return bstHeight(t.root) }</span>
-func (t *BinaryTree) Clear()      { <span class="cov4" title="4">t.root, t.size = nil, 0 }</span>
+func (t *BinaryTree) Len() int    <span class="cov3" title="3">{ return t.size }</span>
+func (t *BinaryTree) Height() int <span class="cov2" title="2">{ return bstHeight(t.root) }</span>
+func (t *BinaryTree) Clear()      <span class="cov4" title="4">{ t.root, t.size = nil, 0 }</span>
 
-func bstHeight(n *bstNode) int {
-        <span class="cov7" title="16">if n == nil </span>{
-                <span class="cov5" title="9">return 0
-</span>        }
+func bstHeight(n *bstNode) int <span class="cov7" title="16">{
+        if n == nil </span><span class="cov5" title="9">{
+                return 0
+        }</span>
         <span class="cov5" title="7">return 1 + max(bstHeight(n.left), bstHeight(n.right))</span>
 }
 
-func (t *BinaryTree) Inorder() []int {
-        <span class="cov3" title="3">out := make([]int, 0, t.size)
+func (t *BinaryTree) Inorder() []int <span class="cov3" title="3">{
+        out := make([]int, 0, t.size)
         var walk func(*bstNode)
-        walk = func(n *bstNode) </span>{
-                <span class="cov7" title="23">if n != nil </span>{
-                        <span class="cov5" title="10">walk(n.left)
+        walk = func(n *bstNode) </span><span class="cov7" title="23">{
+                if n != nil </span><span class="cov5" title="10">{
+                        walk(n.left)
                         out = append(out, n.value)
                         walk(n.right)
-</span>                }
+                }</span>
         }
         <span class="cov3" title="3">walk(t.root)
         return out</span>
 }
 
-func (t *BinaryTree) Preorder() []int {
-        <span class="cov5" title="8">out := make([]int, 0, t.size)
+func (t *BinaryTree) Preorder() []int <span class="cov5" title="8">{
+        out := make([]int, 0, t.size)
         var walk func(*bstNode)
-        walk = func(n *bstNode) </span>{
-                <span class="cov10" title="64">if n != nil </span>{
-                        <span class="cov8" title="28">out = append(out, n.value)
+        walk = func(n *bstNode) </span><span class="cov10" title="64">{
+                if n != nil </span><span class="cov8" title="28">{
+                        out = append(out, n.value)
                         walk(n.left)
                         walk(n.right)
-</span>                }
+                }</span>
         }
         <span class="cov5" title="8">walk(t.root)
         return out</span>
 }
 
-func (t *BinaryTree) Postorder() []int {
-        <span class="cov1" title="1">out := make([]int, 0, t.size)
+func (t *BinaryTree) Postorder() []int <span class="cov1" title="1">{
+        out := make([]int, 0, t.size)
         var walk func(*bstNode)
-        walk = func(n *bstNode) </span>{
-                <span class="cov6" title="15">if n != nil </span>{
-                        <span class="cov5" title="7">walk(n.left)
+        walk = func(n *bstNode) </span><span class="cov6" title="15">{
+                if n != nil </span><span class="cov5" title="7">{
+                        walk(n.left)
                         walk(n.right)
                         out = append(out, n.value)
-</span>                }
+                }</span>
         }
         <span class="cov1" title="1">walk(t.root)
         return out</span>
 }
 
 // Values — прямой обход: по нему дерево восстанавливается точно той же формы.
-func (t *BinaryTree) Values() []int { <span class="cov5" title="7">return t.Preorder() }</span>
+func (t *BinaryTree) Values() []int <span class="cov5" title="7">{ return t.Preorder() }</span>
 
-func (t *BinaryTree) Load(values []int) error {
-        <span class="cov3" title="3">t.Clear()
-        for _, v := range values </span>{
-                <span class="cov5" title="9">t.Insert(v)
-</span>        }
+func (t *BinaryTree) Load(values []int) error <span class="cov3" title="3">{
+        t.Clear()
+        for _, v := range values </span><span class="cov5" title="9">{
+                t.Insert(v)
+        }</span>
         <span class="cov3" title="3">return nil</span>
 }
 </pre>
@@ -394,92 +394,92 @@ type HashTable struct {
         size    int
 }
 
-func NewHashTable() *HashTable {
-        <span class="cov2" title="4">return &amp;HashTable{buckets: make([]*hentry, initialBuckets)}
-</span>}
+func NewHashTable() *HashTable <span class="cov2" title="4">{
+        return &amp;HashTable{buckets: make([]*hentry, initialBuckets)}
+}</span>
 
-func (t *HashTable) index(key int) int {
-        <span class="cov10" title="4552">hv := uint64(key) * 0x9E3779B97F4A7C15
+func (t *HashTable) index(key int) int <span class="cov10" title="4552">{
+        hv := uint64(key) * 0x9E3779B97F4A7C15
         return int((hv &gt;&gt; 32) % uint64(len(t.buckets)))
-</span>}
+}</span>
 
-func (t *HashTable) Len() int { <span class="cov2" title="5">return t.size }</span>
+func (t *HashTable) Len() int <span class="cov2" title="5">{ return t.size }</span>
 
-func (t *HashTable) Insert(key, value int) {
-        <span class="cov8" title="1010">i := t.index(key)
-        for e := t.buckets[i]; e != nil; e = e.next </span>{
-                <span class="cov6" title="141">if e.key == key </span>{
-                        <span class="cov1" title="1">e.value = value
+func (t *HashTable) Insert(key, value int) <span class="cov8" title="1010">{
+        i := t.index(key)
+        for e := t.buckets[i]; e != nil; e = e.next </span><span class="cov6" title="141">{
+                if e.key == key </span><span class="cov1" title="1">{
+                        e.value = value
                         return
-</span>                }
+                }</span>
         }
         <span class="cov8" title="1009">t.buckets[i] = &amp;hentry{key: key, value: value, next: t.buckets[i]}
         t.size++
-        if t.size*loadDen &gt; len(t.buckets)*loadNum </span>{
-                <span class="cov3" title="8">t.rehash(len(t.buckets) * 2)
-</span>        }
+        if t.size*loadDen &gt; len(t.buckets)*loadNum </span><span class="cov3" title="8">{
+                t.rehash(len(t.buckets) * 2)
+        }</span>
 }
 
-func (t *HashTable) Find(key int) (int, bool) {
-        <span class="cov8" title="1003">for e := t.buckets[t.index(key)]; e != nil; e = e.next </span>{
-                <span class="cov8" title="1096">if e.key == key </span>{
-                        <span class="cov8" title="1002">return e.value, true
-</span>                }
+func (t *HashTable) Find(key int) (int, bool) <span class="cov8" title="1003">{
+        for e := t.buckets[t.index(key)]; e != nil; e = e.next </span><span class="cov8" title="1096">{
+                if e.key == key </span><span class="cov8" title="1002">{
+                        return e.value, true
+                }</span>
         }
         <span class="cov1" title="1">return 0, false</span>
 }
 
-func (t *HashTable) Erase(key int) bool {
-        <span class="cov8" title="1001">pp := &amp;t.buckets[t.index(key)]
-        for *pp != nil </span>{
-                <span class="cov8" title="1044">if (*pp).key == key </span>{
-                        <span class="cov8" title="1000">*pp = (*pp).next
+func (t *HashTable) Erase(key int) bool <span class="cov8" title="1001">{
+        pp := &amp;t.buckets[t.index(key)]
+        for *pp != nil </span><span class="cov8" title="1044">{
+                if (*pp).key == key </span><span class="cov8" title="1000">{
+                        *pp = (*pp).next
                         t.size--
                         return true
-</span>                }
+                }</span>
                 <span class="cov5" title="44">pp = &amp;(*pp).next</span>
         }
         <span class="cov1" title="1">return false</span>
 }
 
-func (t *HashTable) rehash(n int) {
-        <span class="cov3" title="8">old := t.buckets
+func (t *HashTable) rehash(n int) <span class="cov3" title="8">{
+        old := t.buckets
         t.buckets = make([]*hentry, n)
-        for _, head := range old </span>{
-                <span class="cov9" title="2040">for e := head; e != nil; </span>{
-                        <span class="cov8" title="1538">next := e.next
+        for _, head := range old </span><span class="cov9" title="2040">{
+                for e := head; e != nil; </span><span class="cov8" title="1538">{
+                        next := e.next
                         i := t.index(e.key)
                         e.next = t.buckets[i]
                         t.buckets[i] = e
                         e = next
-</span>                }
+                }</span>
         }
 }
 
-func (t *HashTable) Clear() {
-        <span class="cov2" title="5">t.buckets = make([]*hentry, initialBuckets)
+func (t *HashTable) Clear() <span class="cov2" title="5">{
+        t.buckets = make([]*hentry, initialBuckets)
         t.size = 0
-</span>}
+}</span>
 
 // Values возвращает пары key, value подряд.
-func (t *HashTable) Values() []int {
-        <span class="cov2" title="6">out := make([]int, 0, 2*t.size)
-        for _, head := range t.buckets </span>{
-                <span class="cov5" title="48">for e := head; e != nil; e = e.next </span>{
-                        <span class="cov3" title="12">out = append(out, e.key, e.value)
-</span>                }
+func (t *HashTable) Values() []int <span class="cov2" title="6">{
+        out := make([]int, 0, 2*t.size)
+        for _, head := range t.buckets </span><span class="cov5" title="48">{
+                for e := head; e != nil; e = e.next </span><span class="cov3" title="12">{
+                        out = append(out, e.key, e.value)
+                }</span>
         }
         <span class="cov2" title="6">return out</span>
 }
 
-func (t *HashTable) Load(values []int) error {
-        <span class="cov2" title="6">if len(values)%2 != 0 </span>{
-                <span class="cov1" title="2">return errors.Join(ErrFormat, errors.New("odd number of values"))
-</span>        }
+func (t *HashTable) Load(values []int) error <span class="cov2" title="6">{
+        if len(values)%2 != 0 </span><span class="cov1" title="2">{
+                return errors.Join(ErrFormat, errors.New("odd number of values"))
+        }</span>
         <span class="cov2" title="4">t.Clear()
-        for i := 0; i &lt; len(values); i += 2 </span>{
-                <span class="cov3" title="8">t.Insert(values[i], values[i+1])
-</span>        }
+        for i := 0; i &lt; len(values); i += 2 </span><span class="cov3" title="8">{
+                t.Insert(values[i], values[i+1])
+        }</span>
         <span class="cov2" title="4">return nil</span>
 }
 </pre>
@@ -497,121 +497,121 @@ type lnode struct {
         next  *lnode
 }
 
-func NewLinkedList(values ...int) *LinkedList {
-        <span class="cov3" title="3">l := &amp;LinkedList{}
-        for _, v := range values </span>{
-                <span class="cov4" title="4">l.PushBack(v)
-</span>        }
-        <span class="cov3" title="3">return l</span>
+func NewLinkedList(values ...int) *LinkedList <span class="cov4" title="4">{
+        l := &amp;LinkedList{}
+        for _, v := range values </span><span class="cov5" title="7">{
+                l.PushBack(v)
+        }</span>
+        <span class="cov4" title="4">return l</span>
 }
 
-func (l *LinkedList) Len() int { <span class="cov3" title="3">return l.size }</span>
+func (l *LinkedList) Len() int <span class="cov3" title="3">{ return l.size }</span>
 
-func (l *LinkedList) PushFront(v int) {
-        <span class="cov2" title="2">l.head = &amp;lnode{value: v, next: l.head}
-        if l.tail == nil </span>{
-                <span class="cov0" title="0">l.tail = l.head
-</span>        }
+func (l *LinkedList) PushFront(v int) <span class="cov2" title="2">{
+        l.head = &amp;lnode{value: v, next: l.head}
+        if l.tail == nil </span><span class="cov0" title="0">{
+                l.tail = l.head
+        }</span>
         <span class="cov2" title="2">l.size++</span>
 }
 
-func (l *LinkedList) PushBack(v int) {
-        <span class="cov7" title="15">n := &amp;lnode{value: v}
-        if l.tail == nil </span>{
-                <span class="cov5" title="6">l.head = n
-</span>        } else {
-                <span class="cov6" title="9">l.tail.next = n
-</span>        }
-        <span class="cov7" title="15">l.tail = n
+func (l *LinkedList) PushBack(v int) <span class="cov8" title="18">{
+        n := &amp;lnode{value: v}
+        if l.tail == nil </span><span class="cov5" title="7">{
+                l.head = n
+        }</span> else<span class="cov7" title="11"> {
+                l.tail.next = n
+        }</span>
+        <span class="cov8" title="18">l.tail = n
         l.size++</span>
 }
 
-func (l *LinkedList) PopFront() (int, error) {
-        <span class="cov4" title="4">if l.head == nil </span>{
-                <span class="cov1" title="1">return 0, ErrEmpty
-</span>        }
+func (l *LinkedList) PopFront() (int, error) <span class="cov4" title="4">{
+        if l.head == nil </span><span class="cov1" title="1">{
+                return 0, ErrEmpty
+        }</span>
         <span class="cov3" title="3">v := l.head.value
         l.head = l.head.next
-        if l.head == nil </span>{
-                <span class="cov1" title="1">l.tail = nil
-</span>        }
+        if l.head == nil </span><span class="cov1" title="1">{
+                l.tail = nil
+        }</span>
         <span class="cov3" title="3">l.size--
         return v, nil</span>
 }
 
 // nodeAt возвращает узел с индексом i (0 &lt;= i &lt; size).
-func (l *LinkedList) nodeAt(i int) (*lnode, error) {
-        <span class="cov6" title="9">if i &lt; 0 || i &gt;= l.size </span>{
-                <span class="cov3" title="3">return nil, ErrIndex
-</span>        }
-        <span class="cov5" title="6">p := l.head
-        for ; i &gt; 0; i-- </span>{
-                <span class="cov5" title="7">p = p.next
-</span>        }
-        <span class="cov5" title="6">return p, nil</span>
+func (l *LinkedList) nodeAt(i int) (*lnode, error) <span class="cov7" title="11">{
+        if i &lt; 0 || i &gt;= l.size </span><span class="cov3" title="3">{
+                return nil, ErrIndex
+        }</span>
+        <span class="cov6" title="8">p := l.head
+        for ; i &gt; 0; i-- </span><span class="cov6" title="8">{
+                p = p.next
+        }</span>
+        <span class="cov6" title="8">return p, nil</span>
 }
 
-func (l *LinkedList) At(i int) (int, error) {
-        <span class="cov4" title="4">n, err := l.nodeAt(i)
-        if err != nil </span>{
-                <span class="cov3" title="3">return 0, err
-</span>        }
+func (l *LinkedList) At(i int) (int, error) <span class="cov4" title="4">{
+        n, err := l.nodeAt(i)
+        if err != nil </span><span class="cov3" title="3">{
+                return 0, err
+        }</span>
         <span class="cov1" title="1">return n.value, nil</span>
 }
 
-func (l *LinkedList) Insert(i, v int) error {
-        <span class="cov5" title="5">if i &lt; 0 || i &gt; l.size </span>{
-                <span class="cov2" title="2">return ErrIndex
-</span>        }
-        <span class="cov3" title="3">if i == l.size </span>{
-                <span class="cov1" title="1">l.PushBack(v)
+func (l *LinkedList) Insert(i, v int) error <span class="cov5" title="5">{
+        if i &lt; 0 || i &gt; l.size </span><span class="cov2" title="2">{
+                return ErrIndex
+        }</span>
+        <span class="cov3" title="3">if i == l.size </span><span class="cov1" title="1">{
+                l.PushBack(v)
                 return nil
-</span>        }
-        <span class="cov2" title="2">if i == 0 </span>{
-                <span class="cov1" title="1">l.PushFront(v)
+        }</span>
+        <span class="cov2" title="2">if i == 0 </span><span class="cov1" title="1">{
+                l.PushFront(v)
                 return nil
-</span>        }
+        }</span>
         <span class="cov1" title="1">prev, _ := l.nodeAt(i - 1)
         prev.next = &amp;lnode{value: v, next: prev.next}
         l.size++
         return nil</span>
 }
 
-func (l *LinkedList) Erase(i int) error {
-        <span class="cov6" title="8">if i &lt; 0 || i &gt;= l.size </span>{
-                <span class="cov3" title="3">return ErrIndex
-</span>        }
-        <span class="cov5" title="5">if i == 0 </span>{
-                <span class="cov1" title="1">l.head = l.head.next
-                if l.head == nil </span>{
-                        <span class="cov0" title="0">l.tail = nil
-</span>                }
-        } else {
-                <span class="cov4" title="4">prev, _ := l.nodeAt(i - 1)
+func (l *LinkedList) Erase(i int) error <span class="cov6" title="8">{
+        if i &lt; 0 || i &gt;= l.size </span><span class="cov3" title="3">{
+                return ErrIndex
+        }</span>
+        <span class="cov5" title="5">if i == 0 </span><span class="cov1" title="1">{
+                l.head = l.head.next
+                if l.head == nil </span><span class="cov0" title="0">{
+                        l.tail = nil
+                }</span>
+        } else<span class="cov4" title="4"> {
+                prev, _ := l.nodeAt(i - 1)
                 prev.next = prev.next.next
-                if prev.next == nil </span>{
-                        <span class="cov2" title="2">l.tail = prev
-</span>                }
+                if prev.next == nil </span><span class="cov2" title="2">{
+                        l.tail = prev
+                }</span>
         }
         <span class="cov5" title="5">l.size--
         return nil</span>
 }
 
-func (l *LinkedList) Clear() { <span class="cov4" title="4">l.head, l.tail, l.size = nil, nil, 0 }</span>
+func (l *LinkedList) Clear() <span class="cov4" title="4">{ l.head, l.tail, l.size = nil, nil, 0 }</span>
 
-func (l *LinkedList) Values() []int {
-        <span class="cov7" title="12">out := make([]int, 0, l.size)
-        for p := l.head; p != nil; p = p.next </span>{
-                <span class="cov10" title="34">out = append(out, p.value)
-</span>        }
+func (l *LinkedList) Values() []int <span class="cov7" title="12">{
+        out := make([]int, 0, l.size)
+        for p := l.head; p != nil; p = p.next </span><span class="cov10" title="34">{
+                out = append(out, p.value)
+        }</span>
         <span class="cov7" title="12">return out</span>
 }
 
-func (l *LinkedList) Load(values []int) error {
-        <span class="cov3" title="3">l.Clear()
-        for _, v := range values </span>{
-                <span class="cov5" title="6">l.PushBack(v)
-</span>        }
+func (l *LinkedList) Load(values []int) error <span class="cov3" title="3">{
+        l.Clear()
+        for _, v := range values </span><span class="cov5" title="6">{
+                l.PushBack(v)
+        }</span>
         <span class="cov3" title="3">return nil</span>
 }
 
@@ -626,94 +626,222 @@ type dnode struct {
         prev, next *dnode
 }
 
-func NewDoublyLinkedList(values ...int) *DoublyLinkedList {
-        <span class="cov3" title="3">l := &amp;DoublyLinkedList{}
-        for _, v := range values </span>{
-                <span class="cov4" title="4">l.PushBack(v)
-</span>        }
-        <span class="cov3" title="3">return l</span>
+func NewDoublyLinkedList(values ...int) *DoublyLinkedList <span class="cov4" title="4">{
+        l := &amp;DoublyLinkedList{}
+        for _, v := range values </span><span class="cov5" title="6">{
+                l.PushBack(v)
+        }</span>
+        <span class="cov4" title="4">return l</span>
 }
 
-func (l *DoublyLinkedList) Len() int { <span class="cov2" title="2">return l.size }</span>
+func (l *DoublyLinkedList) Len() int <span class="cov2" title="2">{ return l.size }</span>
 
-func (l *DoublyLinkedList) PushFront(v int) {
-        <span class="cov1" title="1">n := &amp;dnode{value: v, next: l.head}
-        if l.head != nil </span>{
-                <span class="cov1" title="1">l.head.prev = n
-</span>        } else {
-                <span class="cov0" title="0">l.tail = n
-</span>        }
-        <span class="cov1" title="1">l.head = n
+func (l *DoublyLinkedList) PushFront(v int) <span class="cov2" title="2">{
+        n := &amp;dnode{value: v, next: l.head}
+        if l.head != nil </span><span class="cov2" title="2">{
+                l.head.prev = n
+        }</span> else<span class="cov0" title="0"> {
+                l.tail = n
+        }</span>
+        <span class="cov2" title="2">l.head = n
         l.size++</span>
 }
 
-func (l *DoublyLinkedList) PushBack(v int) {
-        <span class="cov6" title="9">n := &amp;dnode{value: v, prev: l.tail}
-        if l.tail != nil </span>{
-                <span class="cov4" title="4">l.tail.next = n
-</span>        } else {
-                <span class="cov5" title="5">l.head = n
-</span>        }
-        <span class="cov6" title="9">l.tail = n
+func (l *DoublyLinkedList) PushBack(v int) <span class="cov7" title="12">{
+        n := &amp;dnode{value: v, prev: l.tail}
+        if l.tail != nil </span><span class="cov5" title="6">{
+                l.tail.next = n
+        }</span> else<span class="cov5" title="6"> {
+                l.head = n
+        }</span>
+        <span class="cov7" title="12">l.tail = n
         l.size++</span>
 }
 
-func (l *DoublyLinkedList) PopFront() (int, error) {
-        <span class="cov2" title="2">if l.head == nil </span>{
-                <span class="cov1" title="1">return 0, ErrEmpty
-</span>        }
+func (l *DoublyLinkedList) PopFront() (int, error) <span class="cov2" title="2">{
+        if l.head == nil </span><span class="cov1" title="1">{
+                return 0, ErrEmpty
+        }</span>
         <span class="cov1" title="1">n := l.head
         l.head = n.next
-        if l.head != nil </span>{
-                <span class="cov1" title="1">l.head.prev = nil
-</span>        } else {
-                <span class="cov0" title="0">l.tail = nil
-</span>        }
+        if l.head != nil </span><span class="cov1" title="1">{
+                l.head.prev = nil
+        }</span> else<span class="cov0" title="0"> {
+                l.tail = nil
+        }</span>
         <span class="cov1" title="1">l.size--
         return n.value, nil</span>
 }
 
-func (l *DoublyLinkedList) PopBack() (int, error) {
-        <span class="cov5" title="5">if l.tail == nil </span>{
-                <span class="cov1" title="1">return 0, ErrEmpty
-</span>        }
+func (l *DoublyLinkedList) PopBack() (int, error) <span class="cov5" title="5">{
+        if l.tail == nil </span><span class="cov1" title="1">{
+                return 0, ErrEmpty
+        }</span>
         <span class="cov4" title="4">n := l.tail
         l.tail = n.prev
-        if l.tail != nil </span>{
-                <span class="cov3" title="3">l.tail.next = nil
-</span>        } else {
-                <span class="cov1" title="1">l.head = nil
-</span>        }
+        if l.tail != nil </span><span class="cov3" title="3">{
+                l.tail.next = nil
+        }</span> else<span class="cov1" title="1"> {
+                l.head = nil
+        }</span>
         <span class="cov4" title="4">l.size--
         return n.value, nil</span>
 }
 
-func (l *DoublyLinkedList) Clear() { <span class="cov4" title="4">l.head, l.tail, l.size = nil, nil, 0 }</span>
+func (l *DoublyLinkedList) Clear() <span class="cov4" title="4">{ l.head, l.tail, l.size = nil, nil, 0 }</span>
 
 // Values возвращает элементы от головы к хвосту.
-func (l *DoublyLinkedList) Values() []int {
-        <span class="cov6" title="8">out := make([]int, 0, l.size)
-        for p := l.head; p != nil; p = p.next </span>{
-                <span class="cov7" title="14">out = append(out, p.value)
-</span>        }
-        <span class="cov6" title="8">return out</span>
+func (l *DoublyLinkedList) Values() []int <span class="cov6" title="9">{
+        out := make([]int, 0, l.size)
+        for p := l.head; p != nil; p = p.next </span><span class="cov8" title="19">{
+                out = append(out, p.value)
+        }</span>
+        <span class="cov6" title="9">return out</span>
 }
 
 // Reversed возвращает элементы от хвоста к голове.
-func (l *DoublyLinkedList) Reversed() []int {
-        <span class="cov1" title="1">out := make([]int, 0, l.size)
-        for p := l.tail; p != nil; p = p.prev </span>{
-                <span class="cov5" title="5">out = append(out, p.value)
-</span>        }
-        <span class="cov1" title="1">return out</span>
+func (l *DoublyLinkedList) Reversed() []int <span class="cov2" title="2">{
+        out := make([]int, 0, l.size)
+        for p := l.tail; p != nil; p = p.prev </span><span class="cov5" title="7">{
+                out = append(out, p.value)
+        }</span>
+        <span class="cov2" title="2">return out</span>
 }
 
-func (l *DoublyLinkedList) Load(values []int) error {
-        <span class="cov3" title="3">l.Clear()
-        for _, v := range values </span>{
-                <span class="cov4" title="4">l.PushBack(v)
-</span>        }
+func (l *DoublyLinkedList) Load(values []int) error <span class="cov3" title="3">{
+        l.Clear()
+        for _, v := range values </span><span class="cov4" title="4">{
+                l.PushBack(v)
+        }</span>
         <span class="cov3" title="3">return nil</span>
+}
+
+// ---- Дополнительные операции: приводят набор операций LinkedList к набору C++ ----
+
+// Empty сообщает, пуст ли список.
+func (l *LinkedList) Empty() bool <span class="cov1" title="1">{ return l.size == 0 }</span>
+
+// Front возвращает первый элемент.
+func (l *LinkedList) Front() (int, error) <span class="cov2" title="2">{
+        if l.head == nil </span><span class="cov1" title="1">{
+                return 0, ErrEmpty
+        }</span>
+        <span class="cov1" title="1">return l.head.value, nil</span>
+}
+
+// Back возвращает последний элемент.
+func (l *LinkedList) Back() (int, error) <span class="cov2" title="2">{
+        if l.tail == nil </span><span class="cov1" title="1">{
+                return 0, ErrEmpty
+        }</span>
+        <span class="cov1" title="1">return l.tail.value, nil</span>
+}
+
+// PopBack удаляет последний элемент. Для односвязного списка это O(n):
+// нужно найти предпоследний узел.
+func (l *LinkedList) PopBack() (int, error) <span class="cov4" title="4">{
+        if l.head == nil </span><span class="cov1" title="1">{
+                return 0, ErrEmpty
+        }</span>
+        <span class="cov3" title="3">v := l.tail.value
+        if l.head == l.tail </span><span class="cov1" title="1">{
+                l.head, l.tail = nil, nil
+        }</span> else<span class="cov2" title="2"> {
+                prev, _ := l.nodeAt(l.size - 2)
+                prev.next = nil
+                l.tail = prev
+        }</span>
+        <span class="cov3" title="3">l.size--
+        return v, nil</span>
+}
+
+// Empty сообщает, пуст ли список.
+func (l *DoublyLinkedList) Empty() bool <span class="cov1" title="1">{ return l.size == 0 }</span>
+
+// Front возвращает первый элемент.
+func (l *DoublyLinkedList) Front() (int, error) <span class="cov1" title="1">{
+        if l.head == nil </span><span class="cov0" title="0">{
+                return 0, ErrEmpty
+        }</span>
+        <span class="cov1" title="1">return l.head.value, nil</span>
+}
+
+// Back возвращает последний элемент.
+func (l *DoublyLinkedList) Back() (int, error) <span class="cov1" title="1">{
+        if l.tail == nil </span><span class="cov0" title="0">{
+                return 0, ErrEmpty
+        }</span>
+        <span class="cov1" title="1">return l.tail.value, nil</span>
+}
+
+// nodeAt возвращает узел с индексом i; обход идёт с ближайшего конца.
+func (l *DoublyLinkedList) nodeAt(i int) (*dnode, error) <span class="cov6" title="8">{
+        if i &lt; 0 || i &gt;= l.size </span><span class="cov2" title="2">{
+                return nil, ErrIndex
+        }</span>
+        <span class="cov5" title="6">if i &lt; l.size/2 </span><span class="cov2" title="2">{
+                p := l.head
+                for ; i &gt; 0; i-- </span><span class="cov0" title="0">{
+                        p = p.next
+                }</span>
+                <span class="cov2" title="2">return p, nil</span>
+        }
+        <span class="cov4" title="4">p := l.tail
+        for j := l.size - 1; j &gt; i; j-- </span><span class="cov2" title="2">{
+                p = p.prev
+        }</span>
+        <span class="cov4" title="4">return p, nil</span>
+}
+
+// At возвращает элемент с индексом i.
+func (l *DoublyLinkedList) At(i int) (int, error) <span class="cov3" title="3">{
+        n, err := l.nodeAt(i)
+        if err != nil </span><span class="cov1" title="1">{
+                return 0, err
+        }</span>
+        <span class="cov2" title="2">return n.value, nil</span>
+}
+
+// Insert вставляет значение v перед позицией i (0 &lt;= i &lt;= size).
+func (l *DoublyLinkedList) Insert(i, v int) error <span class="cov4" title="4">{
+        if i &lt; 0 || i &gt; l.size </span><span class="cov1" title="1">{
+                return ErrIndex
+        }</span>
+        <span class="cov3" title="3">if i == l.size </span><span class="cov1" title="1">{
+                l.PushBack(v)
+                return nil
+        }</span>
+        <span class="cov2" title="2">if i == 0 </span><span class="cov1" title="1">{
+                l.PushFront(v)
+                return nil
+        }</span>
+        <span class="cov1" title="1">next, _ := l.nodeAt(i)
+        prev := next.prev
+        n := &amp;dnode{value: v, prev: prev, next: next}
+        prev.next = n
+        next.prev = n
+        l.size++
+        return nil</span>
+}
+
+// Erase удаляет элемент с индексом i.
+func (l *DoublyLinkedList) Erase(i int) error <span class="cov4" title="4">{
+        n, err := l.nodeAt(i)
+        if err != nil </span><span class="cov1" title="1">{
+                return err
+        }</span>
+        <span class="cov3" title="3">if n.prev != nil </span><span class="cov2" title="2">{
+                n.prev.next = n.next
+        }</span> else<span class="cov1" title="1"> {
+                l.head = n.next
+        }</span>
+        <span class="cov3" title="3">if n.next != nil </span><span class="cov2" title="2">{
+                n.next.prev = n.prev
+        }</span> else<span class="cov1" title="1"> {
+                l.tail = n.prev
+        }</span>
+        <span class="cov3" title="3">l.size--
+        return nil</span>
 }
 </pre>
 		
@@ -725,47 +853,47 @@ type Queue struct {
         head  int
 }
 
-func NewQueue(values ...int) *Queue {
-        <span class="cov2" title="3">q := &amp;Queue{}
+func NewQueue(values ...int) *Queue <span class="cov2" title="3">{
+        q := &amp;Queue{}
         q.items = append(q.items, values...)
         return q
-</span>}
+}</span>
 
-func (q *Queue) Len() int { <span class="cov10" title="216">return len(q.items) - q.head }</span>
+func (q *Queue) Len() int <span class="cov10" title="216">{ return len(q.items) - q.head }</span>
 
-func (q *Queue) Enqueue(v int) { <span class="cov8" title="101">q.items = append(q.items, v) }</span>
+func (q *Queue) Enqueue(v int) <span class="cov8" title="101">{ q.items = append(q.items, v) }</span>
 
-func (q *Queue) Front() (int, error) {
-        <span class="cov2" title="2">if q.Len() == 0 </span>{
-                <span class="cov1" title="1">return 0, ErrEmpty
-</span>        }
+func (q *Queue) Front() (int, error) <span class="cov2" title="2">{
+        if q.Len() == 0 </span><span class="cov1" title="1">{
+                return 0, ErrEmpty
+        }</span>
         <span class="cov1" title="1">return q.items[q.head], nil</span>
 }
 
-func (q *Queue) Dequeue() (int, error) {
-        <span class="cov8" title="104">if q.Len() == 0 </span>{
-                <span class="cov1" title="1">return 0, ErrEmpty
-</span>        }
+func (q *Queue) Dequeue() (int, error) <span class="cov8" title="104">{
+        if q.Len() == 0 </span><span class="cov1" title="1">{
+                return 0, ErrEmpty
+        }</span>
         <span class="cov8" title="103">v := q.items[q.head]
         q.head++
-        if q.head &gt; 0 &amp;&amp; q.head*2 &gt;= len(q.items) </span>{
-                <span class="cov4" title="7">q.items = append([]int(nil), q.items[q.head:]...)
+        if q.head &gt; 0 &amp;&amp; q.head*2 &gt;= len(q.items) </span><span class="cov4" title="7">{
+                q.items = append([]int(nil), q.items[q.head:]...)
                 q.head = 0
-</span>        }
+        }</span>
         <span class="cov8" title="103">return v, nil</span>
 }
 
-func (q *Queue) Values() []int {
-        <span class="cov4" title="8">out := make([]int, q.Len())
+func (q *Queue) Values() []int <span class="cov4" title="8">{
+        out := make([]int, q.Len())
         copy(out, q.items[q.head:])
         return out
-</span>}
+}</span>
 
-func (q *Queue) Load(values []int) error {
-        <span class="cov2" title="3">q.items = append([]int(nil), values...)
+func (q *Queue) Load(values []int) error <span class="cov2" title="3">{
+        q.items = append([]int(nil), values...)
         q.head = 0
         return nil
-</span>}
+}</span>
 </pre>
 		
 		<pre class="file" id="file6" style="display: none">package ds
@@ -788,65 +916,65 @@ type Serializable interface {
 const maxElements = 1 &lt;&lt; 28
 
 // SaveText пишет: строка 1 — количество, строка 2 — значения через пробел.
-func SaveText(w io.Writer, s Serializable) error {
-        <span class="cov7" title="9">vals := s.Values()
+func SaveText(w io.Writer, s Serializable) error <span class="cov7" title="9">{
+        vals := s.Values()
         parts := make([]string, len(vals))
-        for i, v := range vals </span>{
-                <span class="cov9" title="18">parts[i] = strconv.Itoa(v)
-</span>        }
+        for i, v := range vals </span><span class="cov9" title="18">{
+                parts[i] = strconv.Itoa(v)
+        }</span>
         <span class="cov7" title="9">_, err := fmt.Fprintf(w, "%d\n%s\n", len(vals), strings.Join(parts, " "))
         return err</span>
 }
 
 // LoadText читает формат, записанный SaveText.
-func LoadText(r io.Reader, s Serializable) error {
-        <span class="cov8" title="12">br := bufio.NewReader(r)
+func LoadText(r io.Reader, s Serializable) error <span class="cov8" title="12">{
+        br := bufio.NewReader(r)
         var n int
-        if _, err := fmt.Fscan(br, &amp;n); err != nil </span>{
-                <span class="cov1" title="1">return fmt.Errorf("read count: %w", err)
-</span>        }
-        <span class="cov7" title="11">if n &lt; 0 || n &gt; maxElements </span>{
-                <span class="cov1" title="1">return ErrFormat
-</span>        }
+        if _, err := fmt.Fscan(br, &amp;n); err != nil </span><span class="cov1" title="1">{
+                return fmt.Errorf("read count: %w", err)
+        }</span>
+        <span class="cov7" title="11">if n &lt; 0 || n &gt; maxElements </span><span class="cov1" title="1">{
+                return ErrFormat
+        }</span>
         <span class="cov7" title="10">vals := make([]int, n)
-        for i := range vals </span>{
-                <span class="cov10" title="22">if _, err := fmt.Fscan(br, &amp;vals[i]); err != nil </span>{
-                        <span class="cov1" title="1">return fmt.Errorf("read value %d: %w", i, err)
-</span>                }
+        for i := range vals </span><span class="cov10" title="22">{
+                if _, err := fmt.Fscan(br, &amp;vals[i]); err != nil </span><span class="cov1" title="1">{
+                        return fmt.Errorf("read value %d: %w", i, err)
+                }</span>
         }
         <span class="cov7" title="9">return s.Load(vals)</span>
 }
 
 // SaveBinary пишет int64 количество, затем int64 значения (little-endian).
-func SaveBinary(w io.Writer, s Serializable) error {
-        <span class="cov7" title="9">vals := s.Values()
-        if err := binary.Write(w, binary.LittleEndian, int64(len(vals))); err != nil </span>{
-                <span class="cov1" title="1">return err
-</span>        }
+func SaveBinary(w io.Writer, s Serializable) error <span class="cov7" title="9">{
+        vals := s.Values()
+        if err := binary.Write(w, binary.LittleEndian, int64(len(vals))); err != nil </span><span class="cov1" title="1">{
+                return err
+        }</span>
         <span class="cov7" title="8">buf := make([]int64, len(vals))
-        for i, v := range vals </span>{
-                <span class="cov9" title="17">buf[i] = int64(v)
-</span>        }
+        for i, v := range vals </span><span class="cov9" title="17">{
+                buf[i] = int64(v)
+        }</span>
         <span class="cov7" title="8">return binary.Write(w, binary.LittleEndian, buf)</span>
 }
 
 // LoadBinary читает формат, записанный SaveBinary.
-func LoadBinary(r io.Reader, s Serializable) error {
-        <span class="cov8" title="12">var n int64
-        if err := binary.Read(r, binary.LittleEndian, &amp;n); err != nil </span>{
-                <span class="cov3" title="2">return fmt.Errorf("read count: %w", err)
-</span>        }
-        <span class="cov7" title="10">if n &lt; 0 || n &gt; maxElements </span>{
-                <span class="cov1" title="1">return ErrFormat
-</span>        }
+func LoadBinary(r io.Reader, s Serializable) error <span class="cov8" title="12">{
+        var n int64
+        if err := binary.Read(r, binary.LittleEndian, &amp;n); err != nil </span><span class="cov3" title="2">{
+                return fmt.Errorf("read count: %w", err)
+        }</span>
+        <span class="cov7" title="10">if n &lt; 0 || n &gt; maxElements </span><span class="cov1" title="1">{
+                return ErrFormat
+        }</span>
         <span class="cov7" title="9">buf := make([]int64, n)
-        if err := binary.Read(r, binary.LittleEndian, buf); err != nil </span>{
-                <span class="cov1" title="1">return fmt.Errorf("read values: %w", err)
-</span>        }
+        if err := binary.Read(r, binary.LittleEndian, buf); err != nil </span><span class="cov1" title="1">{
+                return fmt.Errorf("read values: %w", err)
+        }</span>
         <span class="cov7" title="8">vals := make([]int, n)
-        for i, v := range buf </span>{
-                <span class="cov9" title="17">vals[i] = int(v)
-</span>        }
+        for i, v := range buf </span><span class="cov9" title="17">{
+                vals[i] = int(v)
+        }</span>
         <span class="cov7" title="8">return s.Load(vals)</span>
 }
 </pre>
@@ -858,41 +986,41 @@ type Stack struct {
         items []int
 }
 
-func NewStack(values ...int) *Stack {
-        <span class="cov6" title="3">s := &amp;Stack{}
+func NewStack(values ...int) *Stack <span class="cov6" title="3">{
+        s := &amp;Stack{}
         s.items = append(s.items, values...)
         return s
-</span>}
+}</span>
 
-func (s *Stack) Push(v int) { <span class="cov1" title="1">s.items = append(s.items, v) }</span>
-func (s *Stack) Len() int   { <span class="cov0" title="0">return len(s.items) }</span>
+func (s *Stack) Push(v int) <span class="cov1" title="1">{ s.items = append(s.items, v) }</span>
+func (s *Stack) Len() int   <span class="cov0" title="0">{ return len(s.items) }</span>
 
-func (s *Stack) Pop() (int, error) {
-        <span class="cov7" title="4">if len(s.items) == 0 </span>{
-                <span class="cov1" title="1">return 0, ErrEmpty
-</span>        }
+func (s *Stack) Pop() (int, error) <span class="cov7" title="4">{
+        if len(s.items) == 0 </span><span class="cov1" title="1">{
+                return 0, ErrEmpty
+        }</span>
         <span class="cov6" title="3">v := s.items[len(s.items)-1]
         s.items = s.items[:len(s.items)-1]
         return v, nil</span>
 }
 
-func (s *Stack) Peek() (int, error) {
-        <span class="cov4" title="2">if len(s.items) == 0 </span>{
-                <span class="cov1" title="1">return 0, ErrEmpty
-</span>        }
+func (s *Stack) Peek() (int, error) <span class="cov4" title="2">{
+        if len(s.items) == 0 </span><span class="cov1" title="1">{
+                return 0, ErrEmpty
+        }</span>
         <span class="cov1" title="1">return s.items[len(s.items)-1], nil</span>
 }
 
-func (s *Stack) Values() []int {
-        <span class="cov10" title="7">out := make([]int, len(s.items))
+func (s *Stack) Values() []int <span class="cov10" title="7">{
+        out := make([]int, len(s.items))
         copy(out, s.items)
         return out
-</span>}
+}</span>
 
-func (s *Stack) Load(values []int) error {
-        <span class="cov6" title="3">s.items = append(s.items[:0], values...)
+func (s *Stack) Load(values []int) error <span class="cov6" title="3">{
+        s.items = append(s.items[:0], values...)
         return nil
-</span>}
+}</span>
 </pre>
 		
 		</div>
